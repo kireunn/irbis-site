@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Irbis — демо анимаций</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--blue:#1f6fe5;--fg:#0f1d33;--muted:#5b6b82;--bg:#f3f6fa;--navy:#0F2A4A}
+*{box-sizing:border-box}
+html,body{margin:0;background:#fff;color:var(--fg);font-family:Rubik,system-ui,sans-serif}
+html.lenis{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}
+img{display:block;max-width:100%}
+.note{position:fixed;left:16px;top:16px;z-index:50;background:#fff;border-radius:99px;padding:8px 14px;font-size:13px;box-shadow:0 8px 24px -12px rgb(0 0 0 / .35)}
+.note b{color:var(--blue)}
+
+/* ===== Сцена 1: полёт сквозь слово ===== */
+.fly{position:relative;height:100vh;height:100svh;overflow:hidden;background:#000}
+.fly-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 70%;transform-origin:50% 50%}
+.fly-mask{position:absolute;inset:0;background:#fff;mix-blend-mode:screen;display:grid;place-items:center;will-change:transform}
+.fly-word{font-weight:900;font-size:clamp(40px,12.4vw,240px);letter-spacing:-.04em;line-height:1;color:#000;white-space:nowrap;text-transform:uppercase;user-select:none}
+.fly-kicker{position:absolute;left:0;right:0;top:calc(50% - clamp(60px,10vw,190px));text-align:center;font-size:clamp(13px,1.2vw,16px);letter-spacing:.3em;text-transform:uppercase;color:var(--fg)}
+.fly-hint{position:absolute;left:50%;bottom:28px;translate:-50% 0;font-size:13px;color:var(--muted);display:grid;justify-items:center;gap:8px}
+.fly-hint i{width:1px;height:38px;background:linear-gradient(var(--muted),transparent);animation:hint 1.8s ease-in-out infinite}
+@keyframes hint{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+.fly-copy{position:absolute;left:0;right:0;bottom:clamp(40px,9vh,100px);padding:0 clamp(20px,7.5vw,140px);color:#fff;display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap}
+.fly-copy h2{margin:0;font-size:clamp(34px,5.4vw,88px);font-weight:700;line-height:.95;text-transform:uppercase;max-width:12ch;text-shadow:0 10px 40px rgb(0 0 0 / .3)}
+.fly-copy p{margin:0;max-width:34ch;font-size:clamp(15px,1.3vw,18px);line-height:1.5;text-shadow:0 2px 16px rgb(0 0 0 / .5)}
+.fly-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgb(0 0 0 / 0) 40%,rgb(0 10 30 / .55));opacity:0}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--blue);color:#fff;text-decoration:none;font-weight:500;padding:15px 24px;border-radius:99px;font-size:15px}
+
+/* ===== Сцена 2: маршрут по дням (горизонтально) ===== */
+.route{position:relative;height:100vh;height:100svh;overflow:hidden;background:var(--bg)}
+.route-head{position:absolute;left:clamp(20px,7.5vw,140px);top:clamp(70px,11vh,110px);z-index:3}
+.route-head span{font-size:13px;color:var(--muted)}
+.route-head h2{margin:6px 0 0;font-size:clamp(28px,3.4vw,52px);font-weight:700;text-transform:uppercase;line-height:1}
+.alt-now{position:absolute;right:clamp(20px,7.5vw,140px);top:clamp(70px,11vh,110px);z-index:3;text-align:right}
+.alt-now b{display:block;font-size:clamp(44px,6vw,96px);font-weight:900;letter-spacing:-.03em;color:var(--blue);font-variant-numeric:tabular-nums;line-height:1}
+.alt-now span{font-size:13px;color:var(--muted)}
+.track{position:absolute;left:0;top:0;height:100%;display:flex;align-items:center;gap:clamp(40px,6vw,110px);padding:0 clamp(20px,7.5vw,140px) 0 clamp(20px,30vw,520px);will-change:transform}
+.day{flex:none;width:clamp(220px,21vw,330px);display:grid;gap:12px;position:relative;z-index:2;margin-top:4vh}
+.day:nth-child(even){margin-top:-8vh}
+.day-ph{aspect-ratio:4/5;border-radius:24px;overflow:hidden;background:#dde5ef;clip-path:inset(100% 0 0 0 round 24px)}
+.day-ph img{width:100%;height:120%;object-fit:cover}
+.day-n{font-size:13px;color:var(--blue);font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.day h3{margin:0;font-size:clamp(22px,2.2vw,32px);font-weight:700;line-height:1.05}
+.day p{margin:0;color:var(--muted);font-size:14.5px}
+.bigword{position:absolute;left:0;bottom:-4vh;font-weight:900;font-size:clamp(120px,22vw,380px);line-height:1;letter-spacing:-.05em;color:rgb(31 111 229 / .06);white-space:nowrap;z-index:0;will-change:transform;text-transform:uppercase}
+.prof{position:absolute;left:0;bottom:0;height:17vh;z-index:1;overflow:visible}
+.prof .area{fill:url(#pg)}
+.prof .ln0{fill:none;stroke:rgb(31 111 229 / .18);stroke-width:2;stroke-dasharray:3 8;stroke-linecap:round}
+.prof .ln1{fill:none;stroke:var(--blue);stroke-width:3;stroke-linecap:round}
+.walker{position:absolute;z-index:4;left:0;top:0;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:var(--blue);border:3px solid #fff;box-shadow:0 0 0 8px rgb(31 111 229 / .18),0 6px 16px rgb(31 111 229 / .5)}
+.end{min-height:70vh;display:grid;place-items:center;text-align:center;padding:80px 20px}
+.end h2{font-size:clamp(34px,6vw,96px);font-weight:900;text-transform:uppercase;line-height:.95;margin:0 0 24px;letter-spacing:-.03em}
+.end h2 .ch{display:inline-block}
+@media(max-width:700px){.alt-now{top:auto;bottom:calc(17vh + 26px);right:20px}.alt-now b{font-size:40px}.route-head h2{font-size:26px}}
+@media(prefers-reduced-motion:reduce){.fly-hint i{animation:none}}
+</style>
+</head>
+<body>
+<div class="note">Демо анимаций · <b>крутите вниз</b></div>
+
+<section class="fly" id="fly">
+ <img class="fly-photo" src="../img/sk-1480.webp" alt="Юрты на берегу Сон-Куля на закате">
+ <div class="fly-shade"></div>
+ <div class="fly-mask" id="flyMask"><div class="fly-word" id="flyWord" aria-hidden="true">Кыргызстан</div></div>
+ <div class="fly-kicker">Irbis Expedition · туры по горам</div>
+ <div class="fly-hint">Летим в горы<i></i></div>
+ <div class="fly-copy"><h2>Где кончается дорога</h2><div><p>Скачите верхом к озёрам в облаках и засыпайте в юрте под миллионом звёзд.</p><br><a class="btn" href="#route">Выбрать маршрут →</a></div></div>
+</section>
+
+<section class="route" id="route">
+ <div class="bigword" id="bigword">Сон-Куль · Нарын · Шар · Кель-Суу · Каракол · Арашан</div>
+ <svg class="prof" id="prof" aria-hidden="true"><defs><linearGradient id="pg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f6fe5" stop-opacity=".16"/><stop offset="1" stop-color="#1f6fe5" stop-opacity="0"/></linearGradient></defs><path class="area"/><path class="ln0"/><path class="ln1"/></svg>
+ <div class="route-head"><span>[ Групповой тур по дням ]</span><h2>8 дней в горах</h2></div>
+ <div class="alt-now"><b id="altNum">800 м</b><span id="altPlace">Бишкек · старт</span></div>
+ <div class="track" id="track"></div>
+ <div class="walker" id="walker"></div>
+</section>
+
+<section class="end"><div><h2 id="endH">Ваша тропа начинается здесь</h2><a class="btn" href="#fly">Ещё раз сверху ↑</a></div></section>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+gsap.registerPlugin(ScrollTrigger,SplitText);
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const DAYS=[['Старт','Бишкек',800,'bk-bishkek','Встречаемся в столице у подножия Ала-Тоо.'],['День 1','Сон-Куль',3016,'sk-1480','Юрты у озера, закат и тишина на всю долину.'],['День 2','Нарын',2000,'sk-2577','Дорога через перевалы и горные посёлки.'],['День 3','Водопад Шар',3000,'sh-1877','Брызги, ветер и падающая со скал вода.'],['День 4','Кель-Суу',3500,'ks-1473','Бирюзовое озеро среди отвесных скал.'],['День 5','Боконбаево',1600,'eg-2029','Беркутчи и южный берег Иссык-Куля.'],['День 6','Каракол',1750,'sz-2092','Каньон Сказка и город у гор.'],['День 7','Алтын-Арашан',2600,'ar-3063','Горячие источники в еловом ущелье.'],['День 8','Бишкек',800,null,'Возвращаемся с полной головой гор.']];
+
+// плавная прокрутка
+let lenis=null;if(!RM){lenis=new Lenis({lerp:.09});lenis.on('scroll',ScrollTrigger.update);gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0)}
+document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const t=document.querySelector(a.getAttribute('href'));if(!t)return;e.preventDefault();lenis?lenis.scrollTo(t,{duration:1.6}):t.scrollIntoView({behavior:'smooth'})}));
+
+// ===== Сцена 1 =====
+(()=>{const mask=document.getElementById('flyMask'),word=document.getElementById('flyWord');
+ const st=new SplitText(word,{type:'chars'});
+ gsap.from(st.chars,{yPercent:110,opacity:0,duration:1.1,ease:'expo.out',stagger:.045,delay:.2});
+ gsap.from('.fly-kicker',{opacity:0,y:12,duration:.9,delay:.9});
+ if(RM){gsap.set(mask,{display:'none'});gsap.set('.fly-shade',{opacity:1});return}
+ // точка входа — середина толстой вертикали буквы «Ы»
+ const origin=()=>{const c=st.chars[1].getBoundingClientRect(),m=mask.getBoundingClientRect();return `${c.left-m.left+c.width*.83}px ${c.top-m.top+c.height*.55}px`};
+ gsap.set('.fly-copy>*',{opacity:0,y:40});
+ const tl=gsap.timeline({scrollTrigger:{trigger:'#fly',start:'top top',end:'+=220%',scrub:1,pin:true,invalidateOnRefresh:true}});
+ tl.to('.fly-kicker,.fly-hint',{opacity:0,duration:.15},0)
+   .fromTo(mask,{scale:1,transformOrigin:origin},{scale:90,ease:'power3.in',duration:1,transformOrigin:origin},0)
+   .fromTo('.fly-photo',{scale:1.35},{scale:1,ease:'power2.out',duration:1.3},0)
+   .set(mask,{autoAlpha:0},.99)
+   .to('.fly-shade',{opacity:1,duration:.3},.95)
+   .to('.fly-copy>*',{opacity:1,y:0,stagger:.1,duration:.35,ease:'power2.out'},1.05)
+   .to({},{duration:.3});
+})();
+
+// ===== Сцена 2 =====
+(()=>{const track=document.getElementById('track');
+ track.innerHTML=DAYS.map(d=>`<article class="day"><div class="day-ph">${d[3]?`<img src="../img/${d[3]}.webp" alt="${d[1]}" loading="lazy">`:'<div style="height:100%;display:grid;place-items:center;font-size:64px;color:#1f6fe5">✦</div>'}</div><span class="day-n">${d[0]}</span><h3>${d[1]}</h3><p>${d[4]}</p></article>`).join('');
+ const days=[...track.children],prof=document.getElementById('prof'),walker=document.getElementById('walker'),num=document.getElementById('altNum'),place=document.getElementById('altPlace');
+ let P=[],len=0;const ln1=prof.querySelector('.ln1');
+ const build=()=>{const W=track.scrollWidth,H=prof.clientHeight||innerHeight*.26;prof.setAttribute('width',W);prof.setAttribute('viewBox',`0 0 ${W} ${H}`);prof.style.width=W+'px';
+  const mn=600,mx=3700;P=days.map((d,i)=>[d.offsetLeft+d.offsetWidth/2,H-14-(DAYS[i][2]-mn)/(mx-mn)*(H-40)]);
+  let dd=`M0 ${P[0][1]} L${P[0][0]} ${P[0][1]}`;for(let i=1;i<P.length;i++){const [x0,y0]=P[i-1],[x1,y1]=P[i],mx2=(x0+x1)/2;dd+=` C${mx2} ${y0} ${mx2} ${y1} ${x1} ${y1}`}dd+=` L${W} ${P[P.length-1][1]}`;
+  prof.querySelector('.ln0').setAttribute('d',dd);ln1.setAttribute('d',dd);prof.querySelector('.area').setAttribute('d',dd+` L${W} ${H} L0 ${H}Z`);len=ln1.getTotalLength();ln1.style.strokeDasharray=len};
+ build();
+ const dist=()=>track.scrollWidth-innerWidth;
+ const tl=gsap.timeline({scrollTrigger:{trigger:'#route',start:'top top',end:()=>'+='+dist()*1.1,scrub:1,pin:true,invalidateOnRefresh:true,onRefresh:build,
+  onUpdate:s=>{const x=-gsap.getProperty(track,'x'),cx=innerWidth*.5+x;
+   // точка на профиле под центром экрана
+   let lo=0,hi=len;for(let k=0;k<22;k++){const m=(lo+hi)/2;ln1.getPointAtLength(m).x<cx?lo=m:hi=m}
+   const pt=ln1.getPointAtLength(lo),pr=prof.getBoundingClientRect(),vb=prof.viewBox.baseVal;ln1.style.strokeDashoffset=len-lo;
+   gsap.set(walker,{x:pr.left+pt.x*(pr.width/vb.width),y:pr.top+pt.y*(pr.height/vb.height)});
+   // ближайший день → высота
+   let bi=0,bd=1e9;P.forEach((p,i)=>{const d=Math.abs(p[0]-cx);if(d<bd){bd=d;bi=i}});
+   let h=DAYS[0][2];if(cx>=P[P.length-1][0])h=DAYS[P.length-1][2];else for(let i=0;i<P.length-1;i++)if(cx>=P[i][0]&&cx<P[i+1][0]){const t=(cx-P[i][0])/(P[i+1][0]-P[i][0]),e=t*t*(3-2*t);h=DAYS[i][2]+(DAYS[i+1][2]-DAYS[i][2])*e;break}
+   num.textContent=(Math.round(h/10)*10).toLocaleString('ru-RU')+' м';place.textContent=DAYS[bi][1]+' · '+DAYS[bi][0].toLowerCase()}}});
+ tl.to([track,prof],{x:()=>-dist(),ease:'none'},0).to('#bigword',{x:()=>-dist()*.35,ease:'none'},0);
+ // фото раскрываются, когда въезжают в кадр
+ days.forEach(d=>{const ph=d.querySelector('.day-ph'),im=ph.querySelector('img');
+  gsap.to(ph,{clipPath:'inset(0% 0 0 0 round 24px)',ease:'power3.out',scrollTrigger:{trigger:d,containerAnimation:tl,start:'left 92%',end:'left 55%',scrub:true}});
+  if(im)gsap.fromTo(im,{yPercent:-10},{yPercent:0,ease:'none',scrollTrigger:{trigger:d,containerAnimation:tl,start:'left right',end:'right left',scrub:true}});
+  gsap.from(d.querySelectorAll('.day-n,h3,p'),{y:30,opacity:0,stagger:.08,ease:'power2.out',scrollTrigger:{trigger:d,containerAnimation:tl,start:'left 80%',end:'left 50%',scrub:true}})});
+})();
+
+// ===== Финальный заголовок: буквы падают по одной =====
+(()=>{const st=new SplitText('#endH',{type:'chars,words',charsClass:'ch'});
+ gsap.from(st.chars,{yPercent:120,rotate:12,opacity:0,stagger:.025,ease:'back.out(1.6)',duration:.9,scrollTrigger:{trigger:'#endH',start:'top 80%'}})})();
+addEventListener('load',()=>ScrollTrigger.refresh());
+</script>
+</body>
+</html>
