@@ -1393,7 +1393,7 @@ h2.rv.in,.rv.in>h2,.sec-head .rv.in h2,.phead h1.rv.in,.thero-in h1{animation:he
 #curtain{position:fixed;left:0;right:0;top:-80px;height:calc(100vh + 160px);z-index:200;background:var(--navy,#0F2A4A);visibility:hidden;display:grid;place-items:center;pointer-events:none}
 #curtain .cu-top{position:absolute;left:0;top:-89px;width:100%;height:90px;fill:var(--navy,#0F2A4A)}
 #curtain .cu-logo{width:min(170px,40vw);opacity:.9}
-#curtain::after{content:"";position:absolute;left:0;right:0;bottom:-89px;height:90px;background:var(--navy,#0F2A4A);clip-path:polygon(0 0,100% 0,100% 40%,92% 70%,84% 30%,74% 80%,63% 35%,52% 75%,41% 25%,30% 70%,19% 30%,9% 66%,0 40%)}
+#curtain::after{content:"";position:absolute;left:0;right:0;bottom:-89px;height:90px;background:var(--navy,#0F2A4A);border-radius:0 0 50% 50% / 0 0 100% 100%}
 /* честная срочность: ранняя цена */
 .early{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:600;color:var(--blue);background:color-mix(in srgb,var(--blue) 10%,transparent);padding:6px 11px;border-radius:99px;justify-self:start;width:max-content}
 .early i{width:7px;height:7px;border-radius:50%;background:var(--blue);animation:earlyp 1.6s ease-in-out infinite}
@@ -1454,13 +1454,9 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
 /* ===== «Тропа»: анимации главной ===== */
 #view{position:relative;isolation:isolate}
 /* фото и заголовок проявляются из-за хребта */
-@keyframes ridgeup{
- 0%{clip-path:polygon(-10% 120%,-10% 120%,14% 120%,28% 120%,42% 120%,56% 120%,70% 120%,84% 120%,110% 120%,110% 120%)}
- 55%{clip-path:polygon(-10% 120%,-10% 55%,14% 22%,28% 50%,42% 8%,56% 44%,70% 16%,84% 48%,110% 30%,110% 120%)}
- 100%{clip-path:polygon(-10% 120%,-10% -20%,14% -20%,28% -20%,42% -20%,56% -20%,70% -20%,84% -20%,110% -20%,110% -20%)}}
-.hero2-title{animation:ridgeup 1.5s var(--ease) .9s backwards,heroin 1.5s var(--ease) .9s both}
-.tc.in .tc-img,.dl-item.in .dl-ph,.gf.in .gf-media{animation:ridgeup 1.25s var(--ease) var(--d,0s) backwards}
-/* слои гор над поиском */
+@keyframes photoin{from{clip-path:inset(16% 0 0 0 round 22px);opacity:0;transform:scale(1.04)}to{clip-path:inset(0 0 0 0 round 22px);opacity:1;transform:none}}
+.tc.in .tc-img,.dl-item.in .dl-ph,.gf.in .gf-media{animation:photoin 1.1s var(--ease) var(--d,0s) backwards}
+/* слои гор */
 .h-ridge{position:absolute;left:0;right:0;bottom:calc(var(--hsf,84px) - 1px);width:100%;height:clamp(54px,8vw,128px);pointer-events:none;overflow:visible}
 .h-ridge path{transition:translate .6s cubic-bezier(.2,.7,.2,1)}
 .hr-b{fill:rgb(255 255 255 / .16)}.hr-m{fill:rgb(255 255 255 / .32)}.hr-f{fill:rgba(255,255,255,.94)}
@@ -1655,7 +1651,7 @@ s.was{color:var(--muted);font-weight:500;text-decoration-thickness:1.5px;margin-
 .svc.wide .ic{background:rgba(255,255,255,.18)}
 </style>
 
-<div id="curtain" aria-hidden="true"><svg viewBox="0 0 1440 90" preserveAspectRatio="none" class="cu-top"><path d="M0 90 L0 60 L90 34 L160 52 L250 10 L330 46 L420 28 L520 60 L600 22 L690 48 L780 4 L860 40 L960 24 L1040 56 L1130 16 L1220 44 L1300 30 L1380 50 L1440 36 L1440 90Z"/></svg><img src="img/logo-irbis-white.webp" alt="" class="cu-logo"></div>
+<div id="curtain" aria-hidden="true"><svg viewBox="0 0 1440 90" preserveAspectRatio="none" class="cu-top"><path d="M0 90 C 360 0, 1080 0, 1440 90 Z"/></svg><img src="img/logo-irbis-white.webp" alt="" class="cu-logo"></div>
 <div id="loader" aria-hidden="true"><img class="ld-mark" src="img/logo-mark-black.webp" alt="" width="110" height="135"><div class="bar"></div></div>
 
 <header class="hdr" id="hdr">
@@ -2189,7 +2185,6 @@ V.home=()=>`
 <section class="hero2">
  ${ph('Юрты на берегу Сон-Куля на закате','hero-ph',PIMG('1480',1))}
  <div class="hero2-shade"></div>
- <svg class="h-ridge" viewBox="0 0 1440 160" preserveAspectRatio="none" aria-hidden="true"><path class="hr-b" d="M-60 160 L-60 98 L13 54 L55 37 L82 58 L170 94 L231 39 L265 22 L288 42 L361 112 L422 27 L456 23 L479 41 L552 110 L604 44 L633 39 L652 63 L714 113 L787 32 L829 30 L856 49 L944 109 L1020 65 L1063 62 L1091 75 L1182 113 L1236 36 L1267 19 L1288 37 L1352 91 L1431 47 L1476 34 L1505 59 L1599 108 L1700 98 L1700 160Z"/><path class="hr-m" d="M-60 160 L-60 126 L-24 100 L-4 89 L9 96 L51 130 L85 94 L104 87 L117 101 L157 121 L208 109 L237 104 L256 118 L316 130 L351 106 L371 99 L384 116 L425 132 L467 94 L491 84 L507 92 L557 123 L609 100 L637 95 L657 103 L718 125 L757 106 L780 96 L794 105 L841 133 L874 79 L893 74 L906 86 L945 121 L1002 106 L1033 104 L1055 117 L1122 129 L1178 103 L1209 101 L1230 108 L1297 126 L1329 103 L1347 102 L1359 114 L1398 127 L1440 81 L1464 73 L1480 81 L1531 129 L1700 126 L1700 160Z"/><path class="hr-f" d="M-60 160 L-60 150 L-23 139 L-2 133 L12 138 L55 149 L83 139 L99 133 L109 138 L142 155 L172 130 L188 127 L199 136 L234 154 L262 127 L279 126 L289 135 L324 156 L363 127 L386 122 L401 132 L448 148 L488 126 L511 122 L526 131 L574 153 L604 130 L622 127 L633 133 L669 152 L708 143 L731 136 L745 144 L792 148 L818 132 L832 127 L842 134 L873 149 L907 136 L926 134 L938 141 L979 154 L1004 129 L1019 126 L1029 131 L1059 152 L1090 134 L1107 133 L1119 141 L1155 154 L1193 126 L1214 119 L1228 123 L1273 152 L1313 140 L1335 135 L1350 140 L1398 148 L1439 136 L1462 130 L1477 135 L1526 147 L1700 150 L1700 160Z"/></svg>
  ${heroDeck()}
  <div class="hero2-copy wrap">
   <h1 class="hero2-title">Кыргызстан</h1>
