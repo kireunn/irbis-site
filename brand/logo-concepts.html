@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Irbis — идеи логотипа</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Montserrat:wght@700;800&family=Manrope:wght@600;800&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0F2A4A;--blue:#1f6fe5;--ice:#EAF2FB;--bg:#F5F8FC;--muted:#5b6b82;--line:#dfe6ef}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--navy);font-family:Rubik,system-ui,sans-serif}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+header{padding:clamp(40px,7vw,90px) 0 30px}
+header small{color:var(--muted);letter-spacing:.14em;text-transform:uppercase;font-size:12px}
+header h1{font-size:clamp(34px,5vw,64px);margin:10px 0 14px;font-weight:700;text-transform:uppercase;line-height:1}
+header p{max-width:62ch;color:var(--muted);line-height:1.6;margin:0}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.toc a{background:#fff;border:1px solid var(--line);border-radius:99px;padding:8px 14px;color:var(--navy);text-decoration:none;font-size:14px}
+section.c{padding:clamp(40px,6vw,70px) 0;border-top:1px solid var(--line)}
+.c-head{display:grid;grid-template-columns:auto 1fr;gap:6px 22px;align-items:baseline;margin-bottom:26px}
+.c-head .n{font-size:clamp(40px,6vw,80px);font-weight:700;color:var(--blue);line-height:.9;grid-row:1/3}
+.c-head h2{margin:0;font-size:clamp(24px,3vw,38px);text-transform:uppercase;font-weight:700}
+.c-head p{margin:0;color:var(--muted);line-height:1.6;max-width:70ch}
+.c-head p b{color:var(--navy);font-weight:500}
+.grid{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:14px}
+.card{background:#fff;border-radius:22px;padding:22px;display:grid;place-items:center;position:relative;min-height:240px;border:1px solid var(--line)}
+.card.big{grid-row:span 2;min-height:500px}
+.card.navy{background:var(--navy);border-color:var(--navy)}
+.card.blue{background:var(--blue);border-color:var(--blue)}
+.card.ice{background:var(--ice)}
+.card .lbl{position:absolute;left:18px;top:14px;font-size:12px;color:var(--muted)}
+.card.navy .lbl,.card.blue .lbl{color:rgb(255 255 255 / .6)}
+.card svg{display:block}
+.card.big svg.mk{width:min(300px,70%)}
+.card svg.mk{width:min(150px,60%)}
+.lock{display:flex;align-items:center;gap:16px}
+.lock svg{width:64px!important}
+.lock .wm{display:grid;line-height:1}
+.lock .wm b{font-size:34px;letter-spacing:.02em}
+.lock .wm span{font-size:10px;letter-spacing:.42em;margin-top:6px;opacity:.75}
+.row2{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-top:14px}
+.tests{display:flex;align-items:flex-end;gap:18px}
+.tests div{display:grid;justify-items:center;gap:6px;font-size:11px;color:var(--muted)}
+.app{width:96px;height:96px;border-radius:24px;display:grid;place-items:center;box-shadow:0 12px 30px -14px rgb(15 42 74 / .5)}
+.app svg{width:62%}
+.photo{background:#333 url(../img/sk-1480.webp) center/cover;border:0}
+.photo::after{content:"";position:absolute;inset:0;border-radius:22px;background:linear-gradient(180deg,rgb(0 0 0 / .15),rgb(0 0 0 / .35))}
+.photo>*{position:relative;z-index:1}
+.peaks-wm{display:flex;align-items:flex-end;gap:.04em;font-family:Unbounded;font-weight:800;line-height:.78;letter-spacing:.01em}
+.peaks-wm svg{height:1.02em;width:auto;margin:0 .03em}
+.why{margin-top:18px;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.why div{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 16px;font-size:14px;line-height:1.5;color:var(--muted)}
+.why b{display:block;color:var(--navy);margin-bottom:4px;font-weight:500}
+footer{padding:40px 0 70px;color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
+@media(max-width:900px){.grid,.row2,.why{grid-template-columns:1fr 1fr}.card.big{grid-column:1/-1;grid-row:auto;min-height:340px}}
+@media(max-width:560px){.grid,.row2,.why{grid-template-columns:1fr}.lock .wm b{font-size:28px}}
+</style>
+</head>
+<body>
+<header class="wrap">
+ <small>Irbis Expedition · концепции знака</small>
+ <h1>4 идеи логотипа</h1>
+ <p>Четыре разные мысли о компании, по 2–3 варианта у каждой. Под каждой идеей — проверки, о которых говорят Хавив и Драплин: знак в одну краску, на синем и на фото, в виде иконки приложения и на маленьких размерах (64, 32 и 16 пикселей). Это черновики направлений, не финал: выбираем идею, потом доводим форму.</p>
+ <nav class="toc"><a href="#c1">01 · Тундук</a><a href="#c2">02 · Барс-вершина</a><a href="#c3">03 · Две вершины</a><a href="#c4">04 · Розетка барса</a></nav>
+</header>
+<main id="main"></main>
+<footer class="wrap">Шрифты в надписях подобраны для примера (Unbounded, Montserrat, Manrope). В финальной версии буквы доводятся вручную.</footer>
+
+<script>
+const N='#0F2A4A',B='#1f6fe5',W='#ffffff';
+
+/* ===== 01 · ТУНДУК ===== */
+const tunBands=(c,sw)=>{const a=['M30 132 Q72 72 132 30','M44 156 Q92 92 156 44','M70 172 Q114 114 172 70'];
+ return `<g fill="none" stroke="${c}" stroke-width="${sw}" stroke-linecap="round" clip-path="url(#tc)">${a.map(d=>`<path d="${d}"/>`).join('')}<g transform="translate(200 0) scale(-1 1)">${a.map(d=>`<path d="${d}"/>`).join('')}</g></g>`};
+const tun1=(c=N)=>`<svg class="mk" viewBox="0 0 200 200"><defs><clipPath id="tc"><circle cx="100" cy="100" r="74"/></clipPath></defs><circle cx="100" cy="100" r="80" fill="none" stroke="${c}" stroke-width="13"/>${tunBands(c,9)}</svg>`;
+const tun2=(c=N,bg=W)=>`<svg class="mk" viewBox="0 0 200 200"><defs><clipPath id="tc"><circle cx="100" cy="100" r="74"/></clipPath><clipPath id="th"><rect x="0" y="0" width="200" height="122"/></clipPath></defs>
+ <g clip-path="url(#th)"><circle cx="100" cy="100" r="80" fill="none" stroke="${c}" stroke-width="13"/>${tunBands(c,9)}</g>
+ <path d="M6 186 L64 118 L86 140 L122 92 L194 186Z" fill="${c}" stroke="${bg}" stroke-width="7" stroke-linejoin="round"/>
+ <path d="M110 108 L122 92 L134 108 L126 104 L122 110 L117 104Z" fill="${bg}"/></svg>`;
+const tun3=(c=N,acc=B)=>`<svg class="mk" viewBox="0 0 200 200"><defs><clipPath id="tc"><circle cx="100" cy="100" r="74"/></clipPath></defs><circle cx="100" cy="100" r="80" fill="none" stroke="${c}" stroke-width="13"/>${tunBands(c,9)}
+ <path d="M100 0 L114 36 L100 28 L86 36Z" fill="${acc}"/></svg>`;
+
+/* ===== 02 · БАРС-ВЕРШИНА ===== */
+const HEAD='M46 76 L43 50 Q45 40 56 45 L80 60 Q100 54 120 60 L144 45 Q155 40 157 50 L154 76 Q168 90 170 106 L180 120 L166 126 L174 140 L156 144 Q138 170 100 176 Q62 170 44 144 L26 140 L34 126 L20 120 L30 106 Q32 90 46 74Z';
+const FACE=(bg,c=N)=>`<path d="M58 106 Q72 94 92 104 Q74 114 58 106Z" fill="${bg}"/><path d="M142 106 Q128 94 108 104 Q126 114 142 106Z" fill="${bg}"/><ellipse cx="77" cy="104" rx="2.4" ry="6.5" fill="${c}"/><ellipse cx="123" cy="104" rx="2.4" ry="6.5" fill="${c}"/>
+ <path d="M86 94 L100 66 L114 94 Q107 88 100 92 Q93 88 86 94Z" fill="${bg}"/>
+ <path d="M88 130 L112 130 L100 143Z" fill="${bg}"/><path d="M100 143 V151 M92 156 H108" stroke="${bg}" stroke-width="4" fill="none" stroke-linecap="round"/>
+ <g fill="${bg}"><circle cx="72" cy="140" r="2.6"/><circle cx="80" cy="148" r="2.6"/><circle cx="70" cy="152" r="2.6"/><circle cx="128" cy="140" r="2.6"/><circle cx="120" cy="148" r="2.6"/><circle cx="130" cy="152" r="2.6"/></g>`;
+const bars1=(c=N,bg=W)=>`<svg class="mk" viewBox="0 0 200 200"><path d="${HEAD}" fill="${c}" stroke="${c}" stroke-width="5" stroke-linejoin="round"/>${FACE(bg,c)}</svg>`;
+const bars2=(c=N)=>`<svg class="mk" viewBox="0 0 200 200"><g fill="none" stroke="${c}" stroke-width="6.5" stroke-linejoin="round" stroke-linecap="round"><path d="${HEAD}"/>
+ <path d="M58 106 Q72 94 92 104 Q74 114 58 106Z"/><path d="M142 106 Q128 94 108 104 Q126 114 142 106Z"/><path d="M86 94 L100 66 L114 94"/>
+ <path d="M88 130 L112 130 L100 143Z"/><path d="M100 143 V151 M92 156 H108"/></g></svg>`;
+const bars3=(c=N,bg=W)=>`<svg class="mk" viewBox="0 0 200 200"><circle cx="100" cy="100" r="96" fill="${c}"/>
+ <g transform="translate(100 102) scale(.74) translate(-100 -110)"><path d="${HEAD}" fill="${bg}" stroke="${bg}" stroke-width="5" stroke-linejoin="round"/>${FACE(c,bg)}</g></svg>`;
+
+/* ===== 03 · ДВЕ ВЕРШИНЫ (буквы I = пики) ===== */
+const peakI=(c=N,h=1,cap=W)=>{const H=100*h,y=H*.27;return `<svg viewBox="0 0 40 ${H}" style="height:${h}em"><path d="M2 ${H} L20 0 L38 ${H}Z" fill="${c}"/><path d="M${20-y*.18*1.1} ${y} L${20-y*.06} ${y-5} L20 ${y+1} L${20+y*.06} ${y-5} L${20+y*.18*1.1} ${y}" fill="none" stroke="${cap}" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/></svg>`};
+const peaksWM=(c=N,cap=W,size=64)=>`<div class="peaks-wm" style="font-size:${size}px;color:${c}">${peakI(c,1.16,cap)}<span>RB</span>${peakI(c,1.02,cap)}<span>S</span></div>`;
+const peaks2=(c=N,bg=W)=>`<svg class="mk" viewBox="0 0 200 200"><path d="M30 176 L78 24 L126 176Z" fill="${c}"/><path d="M96 176 L134 58 L172 176Z" fill="${c}" stroke="${bg}" stroke-width="7" stroke-linejoin="round"/>
+ <path d="M64 68 L71 62 L78 70 L85 62 L92 68" fill="none" stroke="${bg}" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><path d="M125 86 L130 81 L134 87 L138 81 L143 86" fill="none" stroke="${bg}" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round"/></svg>`;
+const peaks3=(c=N,bg=W)=>`<svg class="mk" viewBox="0 0 200 200"><rect x="6" y="6" width="188" height="188" rx="44" fill="${c}"/><path d="M48 160 L84 42 L120 160Z" fill="${bg}"/><path d="M98 160 L128 70 L158 160Z" fill="${bg}" stroke="${c}" stroke-width="7" stroke-linejoin="round"/>
+ <path d="M54 172 Q100 150 150 172" fill="none" stroke="${B}" stroke-width="0"/></svg>`;
+
+/* ===== 04 · РОЗЕТКА БАРСА ===== */
+const arc=(r,a0,a1)=>{const p=a=>[100+r*Math.cos(a*Math.PI/180),100+r*Math.sin(a*Math.PI/180)].map(v=>v.toFixed(1)).join(' ');return `M${p(a0)} A${r} ${r} 0 ${a1-a0>180?1:0} 1 ${p(a1)}`};
+const ROS=[[-122,-64,26,1],[-48,6,18,2],[22,92,28,3],[110,152,16,4],[170,226,23,5]];
+const blob=(a0,a1,w,seed,r=70)=>{const n=24,o=[],i=[];for(let k=0;k<=n;k++){const t=k/n,a=(a0+(a1-a0)*t)*Math.PI/180,
+  th=w*.5*Math.pow(Math.sin(Math.PI*t),.55)*(1+.18*Math.sin(t*7+seed))+1.5,rr=r+3*Math.sin(t*5+seed*2);
+  o.push([100+(rr+th)*Math.cos(a),100+(rr+th)*Math.sin(a)]);i.push([100+(rr-th*.8)*Math.cos(a),100+(rr-th*.8)*Math.sin(a)])}
+ const pts=o.concat(i.reverse());return 'M'+pts.map(p=>p.map(v=>v.toFixed(1)).join(' ')).join(' L')+'Z'};
+const rosRing=(c,k=1)=>`<g fill="${c}" stroke="${c}" stroke-width="${3*k}" stroke-linejoin="round">${ROS.map(([a,b,w,sd])=>`<path d="${blob(a,b,w*k,sd)}"/>`).join('')}</g>`;
+const ros1=(c=N,acc=B)=>`<svg class="mk" viewBox="0 0 200 200">${rosRing(c)}<path d="M74 124 L100 78 L126 124Z" fill="${acc}" stroke="${acc}" stroke-width="8" stroke-linejoin="round"/></svg>`;
+const ros2=(c=N,acc=B)=>`<svg class="mk" viewBox="0 0 200 200">${rosRing(c)}<rect x="90" y="68" width="20" height="64" rx="3" fill="${acc}"/></svg>`;
+const ros3=(c=N)=>{const R=[[44,48,.42,0],[136,40,.3,70],[92,118,.5,150],[166,128,.34,30],[30,150,.3,200],[150,190,.26,110]];
+ return `<svg class="mk" viewBox="0 0 200 200" style="width:100%;height:100%"><rect width="200" height="200" fill="#F3E9DA"/>${R.map(([x,y,s,r])=>`<g transform="translate(${x} ${y}) rotate(${r}) scale(${s}) translate(-100 -100)">${rosRing('#3b3a36')}<circle cx="100" cy="100" r="26" fill="#cdb48f"/></g>`).join('')}</svg>`};
+
+/* ===== Сборка страницы ===== */
+const lock=(mark,font,wt,c,label='IRBIS',ls='.02em')=>`<div class="lock" style="color:${c}">${mark}<div class="wm"><b style="font-family:${font};font-weight:${wt};letter-spacing:${ls}">${label}</b><span style="font-family:${font};font-weight:600">EXPEDITION</span></div></div>`;
+const tests=(m,cBg)=>`<div class="tests">${[64,32,16].map(s=>`<div><span style="width:${s}px;height:${s}px;display:block">${m.replace('class="mk"',`style="width:${s}px;height:${s}px"`)}</span>${s} px</div>`).join('')}</div>`;
+const C=[
+ {id:'c1',t:'Тундук',font:'Unbounded',wt:700,
+  idea:'<b>Купол юрты — центр дома кочевника</b> и символ с флага Кыргызстана. Через тундук смотрят на небо, он же — круг дороги. Знак говорит: «с нами вы дома в горах». Строгая геометрия, читается на любом размере.',
+  m:tun1,v:[['Тундук над горами (рассвет)',tun2()],['Тундук-компас: путь на север',tun3()]],
+  why:[['Культурный код','Местный символ, который сразу считывают в Кыргызстане и запоминают туристы.'],['Риск','Тундук используют многие местные бренды — нужна своя деталь (вариант с горами или стрелкой).'],['Где сильнее всего','Вышивка, штампы, сувениры, вывеска лагеря.']]},
+ {id:'c2',t:'Барс-вершина',font:'Montserrat',wt:800,
+  idea:'<b>Голова снежного барса, собранная из простых граней</b>, а переносица — горная вершина в негативном пространстве. Две идеи в одной форме: барс (имя компании) и гора (то, куда вы ведёте). Пятнышки на щеках — розетки шкуры.',
+  m:bars1,v:[['Одна линия (монолиния)',bars2()],['Значок-медальон',bars3()]],
+  why:[['Связь с именем','Irbis = снежный барс; знак прямо отвечает на вопрос «почему Irbis».'],['Риск','Голова кошки — частый образ; держим её очень простой, чтобы не стать «ещё одним котом».'],['Где сильнее всего','Аватар в соцсетях, нашивки, мерч гидов.']]},
+ {id:'c3',t:'Две вершины',font:'Unbounded',wt:800,
+  idea:'<b>Обе буквы «I» в слове IRBIS превращаются в горные пики</b> со снежной шапкой — логотип из одного слова, где горы спрятаны в самих буквах. Отдельно знак — две вершины разной высоты, как два дня пути.',
+  m:null,v:[['Знак: две вершины',peaks2()],['Иконка приложения',peaks3()]],
+  why:[['Простота','Самый «чистый» вариант: имя читается сразу, горы — бонус для внимательного взгляда.'],['Риск','Треугольные горы — частый ход в турах; сила здесь в том, что пики стали буквами.'],['Где сильнее всего','Сайт, шапка документов, длинные вывески, борт машины.']]},
+ {id:'c4',t:'Розетка барса',font:'Manrope',wt:800,
+  idea:'<b>Пятно-розетка со шкуры снежного барса</b> — кольцо из неровных пятен — а внутри вершина. Абстрактный и необычный знак, из которого легко сделать фирменный узор: розетки на футболках, упаковке, фоне сайта.',
+  m:ros1,v:[['Розетка с буквой I',ros2()],['Фирменный узор из розеток',ros3()]],
+  why:[['Уникальность','Такого знака нет у других туров — запоминается формой, а не словом.'],['Риск','Без объяснения не все поймут, что это барс; помогает узор и подпись IRBIS рядом.'],['Где сильнее всего','Узор для мерча, соцсетей, упаковки; иконка приложения.']]},
+];
+document.getElementById('main').innerHTML=C.map((c,i)=>{
+ const main=c.m?c.m():`<div style="width:100%;display:grid;place-items:center">${peaksWM(N,W,Math.min(96,innerWidth/7))}</div>`;
+ const iconMark=c.m?c.m:(col=>peaks2(col));
+ const white=c.id==='c2'?bars1(W,N):c.id==='c3'?peaks2(W,N):c.id==='c4'?ros1(W,'#7fb2ff'):tun1(W);
+ const lk=c.id==='c3'?`<div style="color:#fff">${peaksWM(W,N,44)}<div style="font-family:Unbounded;font-weight:600;font-size:10px;letter-spacing:.5em;margin-top:8px;opacity:.75">EXPEDITION</div></div>`:lock(white.replace('class="mk"','style="width:64px"'),c.font,c.wt,'#fff');
+ const appBg=c.id==='c4'?'#fff':N;const appMark=c.id==='c1'?tun1(W):c.id==='c2'?bars1(W,N):c.id==='c3'?peaks3(W,N).replace('<rect x="6" y="6" width="188" height="188" rx="44" fill="#ffffff"/>',''):ros1(N);
+ return `<section class="c wrap" id="${c.id}"><div class="c-head"><span class="n">0${i+1}</span><h2>${c.t}</h2><p>${c.idea}</p></div>
+ <div class="grid"><div class="card big"><span class="lbl">Основной вариант</span>${main}</div>
+  ${c.v.map(v=>`<div class="card"><span class="lbl">${v[0]}</span>${v[1]}</div>`).join('')}
+  <div class="card navy"><span class="lbl">Логотип с названием, на тёмном</span>${lk}</div>
+  <div class="card ice"><span class="lbl">Маленькие размеры</span>${tests(c.m?c.m():peaks2(),'')}</div></div>
+ <div class="row2"><div class="card photo"><span class="lbl" style="color:#fff">На фото</span>${white}</div>
+  <div class="card blue"><span class="lbl">В одну краску на синем</span>${c.id==='c3'?peaksWM(W,B,52):white.replace(/#7fb2ff/g,'#ffffff')}</div>
+  <div class="card"><span class="lbl">Иконка приложения / аватар</span><div class="app" style="background:${appBg}">${appMark}</div></div></div>
+ <div class="why">${c.why.map(w=>`<div><b>${w[0]}</b>${w[1]}</div>`).join('')}</div></section>`}).join('');
+</script>
+</body>
+</html>
