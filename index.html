@@ -147,8 +147,10 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 #view:focus{outline:none}
 #view{min-height:60vh;transition:opacity .25s var(--ease),transform .35s var(--ease)}
 #view.leaving{opacity:0;transform:translateY(12px)}
-.rv.in{animation:rv .85s var(--ease) both;animation-delay:var(--d,0s)}
-@keyframes rv{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+.rv-on .rv:not(.in){opacity:0}
+.rv.in{animation:rv .7s cubic-bezier(.22,1,.36,1) both;animation-delay:var(--d,0s)}
+.rv.rv-now,.rv.rv-now h2,.rv.rv-now .tc-img,.rv.rv-now .gf-media,.rv.rv-now .dl-ph{animation:none!important}
+@keyframes rv{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
 
 /* Шапка внутренних страниц */
 .phead{padding-block:clamp(36px,6vw,72px) clamp(28px,4vw,44px)}
@@ -1420,7 +1422,7 @@ body.menu-open .wa-fab,.lb.open~.wa-fab{display:none}
 
 /* ===== Анимации по всему сайту ===== */
 /* заголовки поднимаются из-под линии */
-@keyframes headrise{from{clip-path:inset(-10% -5% 100% -5%);transform:translateY(.45em)}to{clip-path:inset(-10% -5% -20% -5%);transform:none}}
+@keyframes headrise{from{clip-path:inset(-10% -5% 100% -5%);transform:translateY(.3em)}to{clip-path:inset(-10% -5% -20% -5%);transform:none}}
 h2.rv.in,.rv.in>h2,.sec-head .rv.in h2,.phead h1.rv.in,.thero-in h1{animation:headrise 1s var(--ease) var(--d,0s) backwards}
 /* метка «Смотреть» у курсора */
 .cview{position:fixed;left:0;top:0;z-index:120;width:86px;height:86px;margin:-43px 0 0 -43px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-size:13.5px;font-weight:600;pointer-events:none;scale:0;transition:scale .35s cubic-bezier(.2,.9,.3,1.3);box-shadow:0 14px 30px -12px color-mix(in srgb,var(--blue) 70%,transparent)}
@@ -2695,9 +2697,11 @@ V.notfound=()=>`<section class="wrap phead"><h1>Страница не найде
 /* ---------- УТИЛИТЫ ---------- */
 function countUp(root){if(reduce)return;$$('[data-count]',root).forEach(el=>{const io=new IntersectionObserver(([e])=>{if(!e.isIntersecting)return;io.disconnect();const end=+el.dataset.count,t0=performance.now();const tick=t=>{const k=Math.min(1,(t-t0)/1200);el.textContent=Math.round(end*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(tick)};requestAnimationFrame(tick)});io.observe(el);cleanups.push(()=>io.disconnect())})}
 let revIO;
-function reveal(root,now){if(reduce)return;const els=$$('.rv:not(.in)',root);
- if(!revIO)revIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');revIO.unobserve(e.target)}}),{rootMargin:'0px 0px -6% 0px'});
- els.forEach(el=>{const r=el.getBoundingClientRect();if(r.top<innerHeight&&r.bottom>0){if(now||routed)el.classList.add('in')}else revIO.observe(el)})}
+// Появление блоков: блок скрыт, пока не начнёт въезжать в экран, затем плавно проявляется.
+// Раньше блок был виден, а анимация «с нуля» включалась уже на экране — отсюда рывок.
+function reveal(root,now){if(reduce)return;document.documentElement.classList.add('rv-on');const els=$$('.rv:not(.in)',root);
+ if(!revIO)revIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');revIO.unobserve(e.target)}}),{rootMargin:'0px 0px 4% 0px'});
+ els.forEach(el=>{const r=el.getBoundingClientRect();if(r.top<innerHeight&&r.bottom>0){el.classList.add('in');if(!(now||routed))el.classList.add('rv-now')}else revIO.observe(el)})}
 
 /* Лайтбокс */
 let lbN=0,lbI=0;const lb=$('#lb');
@@ -2756,6 +2760,8 @@ $('.foot-paws').innerHTML=pawTrail(13,'pt-foot');reveal(document.querySelector('
  document.readyState==='loading'?document.addEventListener('DOMContentLoaded',icons):icons();
  $$('.mn-soc [data-go]').forEach(b=>b.onclick=()=>{const a=$(`#soc [data-soc="${b.dataset.go}"]`);menu(false);if(a)setTimeout(()=>a.click(),60)})})();
 addEventListener('hashchange',go);
+// новые блоки (фильтр туров, записи попутчиков и т. п.) тоже получают плавное появление
+(()=>{let pend=0;new MutationObserver(()=>{if(pend)return;pend=1;requestAnimationFrame(()=>{pend=0;reveal(view,true)})}).observe(view,{childList:true,subtree:true})})();
 // Плавная прокрутка (Lenis) в связке с GSAP
 (()=>{if(reduce||!window.Lenis)return;const L=new Lenis({lerp:.1,prevent:n=>!!(n.closest&&n.closest('.lb,.mnav,.alt-scroll,[data-lenis-prevent]'))});window.LENIS=L;
  if(window.gsap&&window.ScrollTrigger){L.on('scroll',ScrollTrigger.update);gsap.ticker.add(t=>L.raf(t*1000));gsap.ticker.lagSmoothing(0)}else{const f=t=>{L.raf(t);requestAnimationFrame(f)};requestAnimationFrame(f)}
