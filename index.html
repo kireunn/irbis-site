@@ -1466,10 +1466,15 @@ section.route.rt-static{height:auto;padding-block:clamp(60px,8vw,110px) 40px}
  -webkit-mask:radial-gradient(circle 9px at 96px 0,#0000 97%,#000) top/100% 51% no-repeat,radial-gradient(circle 9px at 96px 100%,#0000 97%,#000) bottom/100% 51% no-repeat;
  mask:radial-gradient(circle 9px at 96px 0,#0000 97%,#000) top/100% 51% no-repeat,radial-gradient(circle 9px at 96px 100%,#0000 97%,#000) bottom/100% 51% no-repeat;
  transition:transform .7s var(--ease),opacity .5s;transform-origin:50% 100%;user-select:none;-webkit-user-drag:none}
-.hd-card.on{z-index:3}
-.hd-card.nx{z-index:2;transform:translateY(-12px) scale(.95);opacity:.75;pointer-events:none}
-.hd-card.nx2{z-index:1;transform:translateY(-23px) scale(.9);opacity:.4;pointer-events:none}
-.hd-card.gone{z-index:0;transform:translate(-70px,10px) rotate(-9deg);opacity:0;pointer-events:none}
+.hd-card{opacity:0;pointer-events:none;transition:transform .8s cubic-bezier(.22,1,.36,1),opacity .55s ease!important}
+.hd-card.r{transform:translateX(42px)}.hd-card.l{transform:translateX(-42px)}
+.hd-card.out{transition:transform .55s cubic-bezier(.55,0,.7,.2),opacity .35s ease!important}
+.hd-card.on{opacity:1;transform:none;pointer-events:auto;z-index:2;transition-delay:.12s!important}
+.hd-card .hd-ph img{transition:transform 7s linear}
+.hd-card.on .hd-ph img{transform:scale(1.08)}
+.hd-card.on .hd-body>*{animation:hdin .7s cubic-bezier(.22,1,.36,1) both}
+.hd-card.on .hd-body>*:nth-child(1){animation-delay:.16s}.hd-card.on .hd-body>*:nth-child(2){animation-delay:.22s}.hd-card.on .hd-body>*:nth-child(3){animation-delay:.3s}
+@keyframes hdin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 .hd-ph{position:relative;overflow:hidden;border-radius:18px 0 0 18px}
 .hd-ph .ph{position:absolute;inset:0;height:100%}
 .hd-ph img{-webkit-user-drag:none}
@@ -2307,17 +2312,21 @@ V.home.init=root=>{
  (()=>{const box=$('#hdeck',root);if(!box)return;const C=$$('.hd-card',box),P=$$('.hd-pin',box),line=$('.hd-r1',box),n=C.length,DUR=6500;let cur=0,t0=performance.now(),paused=false,raf=0;
   // where each pin sits along the route (0..100)
   const at=i=>n<2?100:100*i/(n-1);
-  const show=i=>{cur=(i+n)%n;t0=performance.now();C.forEach((c,k)=>{const r=(k-cur+n)%n;c.className='hd-card '+(r===0?'on':r===1?'nx':r===2?'nx2':'gone');c.tabIndex=r===0?0:-1});P.forEach((q,k)=>q.classList.toggle('lit',k<=cur))};
+  // смена билета: старый уезжает в сторону и гаснет, новый въезжает с другой стороны
+  const show=(i,d=1)=>{const prev=cur;cur=(i+n)%n;t0=performance.now();
+   if(d&&prev!==cur){const nx=C[cur];nx.className='hd-card '+(d>0?'r':'l');void nx.offsetWidth}
+   C.forEach((c,k)=>{c.className='hd-card '+(k===cur?'on':k===prev&&d?'out '+(d>0?'l':'r'):(d>=0?'r':'l'));c.tabIndex=k===cur?0:-1});
+   P.forEach((q,k)=>q.classList.toggle('lit',k<=cur))};
   const tick=now=>{if(!box.isConnected)return;const pr=paused||RM?0:Math.min(1,(now-t0)/DUR);
    const a=at(cur),b=cur<n-1?at(cur+1):100;line.style.strokeDashoffset=100-(a+(b-a)*pr);
    if(pr>=1&&!document.hidden)show(cur+1);raf=requestAnimationFrame(tick)};
-  $$('.hd-arr',box).forEach(b=>b.onclick=()=>show(cur+ +b.dataset.d));
+  $$('.hd-arr',box).forEach(b=>b.onclick=()=>show(cur+ +b.dataset.d,+b.dataset.d));
   box.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')paused=true});box.addEventListener('pointerleave',()=>{paused=false;t0=performance.now()});
   let sx=null;const st=$('.hd-stack',box);st.addEventListener('pointerdown',e=>{sx=e.clientX});
-  st.addEventListener('pointerup',e=>{if(sx==null)return;const dx=e.clientX-sx;sx=null;if(Math.abs(dx)>40)show(cur+(dx<0?1:-1))});
+  st.addEventListener('pointerup',e=>{if(sx==null)return;const dx=e.clientX-sx;sx=null;if(Math.abs(dx)>40)show(cur+(dx<0?1:-1),dx<0?1:-1)});
   st.addEventListener('click',e=>{if(st.dataset.drag){e.preventDefault();delete st.dataset.drag}});
   st.addEventListener('pointermove',e=>{if(sx!=null&&Math.abs(e.clientX-sx)>10)st.dataset.drag=1});
-  show(0);raf=requestAnimationFrame(tick);cleanups.push(()=>cancelAnimationFrame(raf))})();
+  show(0,0);raf=requestAnimationFrame(tick);cleanups.push(()=>cancelAnimationFrame(raf))})();
  // шапка: фото и слои гор двигаются от мыши и прокрутки
  (()=>{const hero=$('.hero2',root);if(!hero||RM||hero.classList.contains('flying'))return;const L=[$('.hero2>.ph',root),...$$('.h-ridge path',root)],K=[.35,.06,.12,.2];let mx=0,my=0,q=0;
   const ap=()=>{q=0;const y=Math.min(scrollY,innerHeight);L.forEach((el,i)=>{if(!el)return;el.style.translate=i?`${(-mx*K[i]*90).toFixed(1)}px ${(y*K[i]*.5).toFixed(1)}px`:`${(-mx*12).toFixed(1)}px ${(y*K[0]-my*8).toFixed(1)}px`})};
