@@ -1412,7 +1412,7 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
 .hdr.fly:not(.scrolled) .burger{background:var(--fg);color:#fff}
 
 /* ===== Маршрут по дням (горизонтальная прокрутка) ===== */
-.route{position:relative;height:100vh;height:100svh;overflow:hidden;background:var(--bg)}
+section.route{position:relative;height:100vh;height:100svh;overflow:hidden;background:var(--bg)}
 .rt-head{position:absolute;left:var(--gut,20px);top:clamp(84px,12vh,120px);z-index:3;display:grid;gap:10px;justify-items:start}
 .rt-head h2{margin:0;font-size:clamp(26px,3.2vw,48px);font-weight:700;text-transform:uppercase;line-height:1;max-width:16ch}
 .rt-head .btn{margin-top:6px}
@@ -1421,13 +1421,15 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
 .rt-now span{font-size:13px;color:var(--muted)}
 .rt-track{position:absolute;left:0;top:0;height:100%;display:flex;align-items:flex-end;padding-bottom:calc(15vh + 10px)!important;gap:clamp(36px,5vw,90px);padding:0 var(--gut,20px) 0 clamp(20px,34vw,560px);will-change:transform}
 .rt-day{flex:none;width:clamp(200px,18vw,290px);display:grid;gap:10px;position:relative;z-index:2;color:inherit;text-decoration:none}
-.rt-day:nth-child(even){translate:0 -5vh}
+.rt-day:nth-child(even){translate:0 -3%}
+.rt-track{align-items:center!important;padding-bottom:0!important;height:auto!important}
+.rt-day{width:var(--rtw,260px)!important}
 .rt-ph{display:block;position:relative;aspect-ratio:4/5;border-radius:22px;overflow:hidden;background:var(--line)}
 .rt-ph .ph{position:absolute;inset:0;height:100%}
 .rt-ph img{transition:transform .8s var(--ease)}
 .rt-day:hover .rt-ph img{transform:scale(1.05)}
 .rt-n{font-size:12.5px;color:var(--blue);font-weight:700;letter-spacing:.06em;text-transform:uppercase}
-.rt-day b{font-size:clamp(17px,1.5vw,22px);font-weight:700;line-height:1.15}
+.rt-day b{font-size:clamp(16px,1.4vw,21px);font-weight:700;line-height:1.15;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .rt-h{font-size:13px;color:var(--muted)}
 .rt-day.cur .rt-h{color:var(--blue);font-weight:600}
 .rt-big{position:absolute;left:0;bottom:-3vh;font-weight:900;font-size:clamp(110px,20vw,340px);line-height:1;letter-spacing:-.05em;color:color-mix(in srgb,var(--blue) 6%,transparent);white-space:nowrap;z-index:0;text-transform:uppercase;will-change:transform;pointer-events:none}
@@ -1436,13 +1438,13 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
 .rt-l0{fill:none;stroke:color-mix(in srgb,var(--blue) 20%,transparent);stroke-width:2;stroke-dasharray:3 8;stroke-linecap:round}
 .rt-l1{fill:none;stroke:var(--blue);stroke-width:3;stroke-linecap:round}
 .rt-walker{position:absolute;left:0;top:0;z-index:4;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:var(--blue);border:3px solid #fff;box-shadow:0 0 0 8px color-mix(in srgb,var(--blue) 18%,transparent),0 6px 16px color-mix(in srgb,var(--blue) 50%,transparent);pointer-events:none}
-.route.rt-static{height:auto;padding-block:clamp(60px,8vw,110px) 40px}
+section.route.rt-static{height:auto;padding-block:clamp(60px,8vw,110px) 40px}
 .route.rt-static .rt-head,.route.rt-static .rt-now{position:static;padding-inline:var(--gut,20px)}
 .route.rt-static .rt-now{text-align:left;margin-top:16px}
 .route.rt-static .rt-track{position:static;height:auto;overflow-x:auto;padding:30px var(--gut,20px);align-items:flex-start}
 .route.rt-static .rt-day{margin-top:0}
 .route.rt-static .rt-prof,.route.rt-static .rt-walker,.route.rt-static .rt-big{display:none}
-@media(max-width:700px){.rt-now{top:auto;bottom:calc(15vh + 22px)}.rt-now b{font-size:38px}.rt-head .btn{display:none}.rt-track{padding-left:20px;padding-bottom:calc(15vh + 110px)!important}.rt-day{width:62vw}.rt-day:nth-child(even){translate:none}}
+@media(max-width:700px){.rt-now{top:auto;bottom:calc(15vh + 22px)}.rt-now b{font-size:38px}.rt-head .btn{display:none}.rt-track{padding-left:20px}.rt-day:nth-child(even){translate:none}}
 
 /* ===== «Тропа»: анимации главной ===== */
 #view{position:relative;isolation:isolate}
@@ -1518,7 +1520,9 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
 /* ===== Футер: фото вершины, переходящее в тёмно-синий ===== */
 .pre-photo{position:relative;overflow:hidden;isolation:isolate;background:#0F2A4A;color:#fff;border:0;padding-block:clamp(110px,16vw,200px) clamp(60px,8vw,96px)}
 .pre-photo .pre-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;z-index:-2}
-.pre-photo::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgb(15 42 74 / .05) 0%,rgb(15 42 74 / .25) 45%,#0F2A4A 100%)}
+.pre-photo .wrap{position:relative;z-index:1}
+.pre-photo::before{content:"";position:absolute;left:0;right:0;top:-1px;height:min(50%,360px);z-index:0;background:linear-gradient(180deg,var(--bg) 0%,color-mix(in srgb,var(--bg) 85%,transparent) 18%,color-mix(in srgb,var(--bg) 45%,transparent) 50%,transparent 100%);pointer-events:none}
+.pre-photo::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgb(15 42 74 / 0) 0%,rgb(15 42 74 / .25) 45%,#0F2A4A 100%)}
 .pre-photo .wrap{grid-template-columns:1fr;justify-items:center;text-align:center;gap:22px}
 .pre-photo h2{color:#fff;font-size:clamp(32px,5vw,68px)!important;text-shadow:0 4px 30px rgb(0 0 0 / .25)}
 .pre-photo p{color:rgb(255 255 255 / .88)!important;margin-inline:auto}
@@ -2275,7 +2279,11 @@ V.home.init=root=>{
   const setNow=(h,i)=>{num.textContent=(Math.round(h/10)*10).toLocaleString(LANG==='en'?'en-US':'ru-RU')+U;place.textContent=nm(ALT[i])+' · '+dn(ALT[i]).toLowerCase()};setNow(ALT[0][2],0);
   if(!ctx||RM){sec.classList.add('rt-static');return}
   let P=[],len=0;
-  const build=()=>{const W=track.scrollWidth,H=prof.clientHeight||innerHeight*.17;prof.setAttribute('viewBox',`0 0 ${W} ${H}`);prof.style.width=W+'px';
+  // карточки помещаются между заголовком и профилем высот при любой высоте окна
+  const fit=()=>{const hd=$('.rt-head',sec),now=$('.rt-now',sec),top=Math.max(hd.offsetTop+hd.offsetHeight,innerWidth<=700?0:now.offsetTop+now.offsetHeight)+28,bot=(prof.clientHeight||innerHeight*.15)+(innerWidth<=700?now.offsetHeight+40:16),av=sec.clientHeight-top-bot;
+   track.style.top=top+'px';track.style.height=Math.max(160,av)+'px';
+   const W0=v=>Math.round(Math.max(130,Math.min(innerWidth<=700?innerWidth*.62:290,v)));let tx=118;for(let k=0;k<2;k++){sec.style.setProperty('--rtw',W0((av-tx)*.8)+'px');const d=days[0];tx=d.offsetHeight-$('.rt-ph',d).offsetHeight+8}};
+  const build=()=>{fit();const W=track.scrollWidth,H=prof.clientHeight||innerHeight*.17;prof.setAttribute('viewBox',`0 0 ${W} ${H}`);prof.style.width=W+'px';
    const mn=500,mx=3800;P=days.map((d,i)=>[d.offsetLeft+d.offsetWidth/2,H-12-(ALT[i][2]-mn)/(mx-mn)*(H-30)]);
    let dd=`M0 ${P[0][1]} L${P[0][0]} ${P[0][1]}`;for(let i=1;i<P.length;i++){const [x0,y0]=P[i-1],[x1,y1]=P[i],m=(x0+x1)/2;dd+=` C${m} ${y0} ${m} ${y1} ${x1} ${y1}`}dd+=` L${W} ${P[P.length-1][1]}`;
    $('.rt-l0',prof).setAttribute('d',dd);l1.setAttribute('d',dd);$('.rt-a',prof).setAttribute('d',dd+` L${W} ${H} L0 ${H}Z`);len=l1.getTotalLength();l1.style.strokeDasharray=len};
