@@ -1384,7 +1384,7 @@ body.menu-open .wa-fab,.lb.open~.wa-fab{display:none}
 .orn-band{display:block;height:14px;background:var(--blue);opacity:.35;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 16'%3E%3Cpath d='M0 8 L8 1 L16 8 L8 15Z M24 8 L32 1 L40 8 L32 15Z' fill='none' stroke='black' stroke-width='1.6'/%3E%3Ccircle cx='8' cy='8' r='2.2'/%3E%3Ccircle cx='32' cy='8' r='2.2'/%3E%3Cpath d='M16 8h8' stroke='black' stroke-width='1.6'/%3E%3C/svg%3E") left center/40px 14px repeat-x;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 16'%3E%3Cpath d='M0 8 L8 1 L16 8 L8 15Z M24 8 L32 1 L40 8 L32 15Z' fill='none' stroke='black' stroke-width='1.6'/%3E%3Ccircle cx='8' cy='8' r='2.2'/%3E%3Ccircle cx='32' cy='8' r='2.2'/%3E%3Cpath d='M16 8h8' stroke='black' stroke-width='1.6'/%3E%3C/svg%3E") left center/40px 14px repeat-x}
 .orn-band.c{max-width:280px;margin-inline:auto}
 .fd-photo{position:relative;aspect-ratio:4/5;border-radius:26px;overflow:hidden}.fd-photo .ph{position:absolute;inset:0;height:100%}
-.fd-photo::after{content:"";position:absolute;left:14px;right:14px;bottom:14px;height:14px;background:#fff;opacity:.85;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 16'%3E%3Cpath d='M0 8 L8 1 L16 8 L8 15Z M24 8 L32 1 L40 8 L32 15Z' fill='none' stroke='black' stroke-width='1.6'/%3E%3Ccircle cx='8' cy='8' r='2.2'/%3E%3Ccircle cx='32' cy='8' r='2.2'/%3E%3Cpath d='M16 8h8' stroke='black' stroke-width='1.6'/%3E%3C/svg%3E") left center/40px 14px repeat-x;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 16'%3E%3Cpath d='M0 8 L8 1 L16 8 L8 15Z M24 8 L32 1 L40 8 L32 15Z' fill='none' stroke='black' stroke-width='1.6'/%3E%3Ccircle cx='8' cy='8' r='2.2'/%3E%3Ccircle cx='32' cy='8' r='2.2'/%3E%3Cpath d='M16 8h8' stroke='black' stroke-width='1.6'/%3E%3C/svg%3E") left center/40px 14px repeat-x}
+.fd-photo::after{content:none}
 .nf-card{position:relative;overflow:hidden}
 .nf-card::before{content:"";position:absolute;left:0;right:0;top:0;height:14px;background:var(--blue);opacity:.25;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 16'%3E%3Cpath d='M0 8 L8 1 L16 8 L8 15Z M24 8 L32 1 L40 8 L32 15Z' fill='none' stroke='black' stroke-width='1.6'/%3E%3Ccircle cx='8' cy='8' r='2.2'/%3E%3Ccircle cx='32' cy='8' r='2.2'/%3E%3Cpath d='M16 8h8' stroke='black' stroke-width='1.6'/%3E%3C/svg%3E") left center/40px 14px repeat-x;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 16'%3E%3Cpath d='M0 8 L8 1 L16 8 L8 15Z M24 8 L32 1 L40 8 L32 15Z' fill='none' stroke='black' stroke-width='1.6'/%3E%3Ccircle cx='8' cy='8' r='2.2'/%3E%3Ccircle cx='32' cy='8' r='2.2'/%3E%3Cpath d='M16 8h8' stroke='black' stroke-width='1.6'/%3E%3C/svg%3E") left center/40px 14px repeat-x}
 /* ===== Слайдер мест в шапке ===== */
@@ -1481,7 +1481,7 @@ body.menu-open .wa-fab,.lb.open~.wa-fab{display:none}
 /* ===== 3D-карусель «О нас» v2 ===== */
 .c3d-wrap{position:relative;height:clamp(320px,31vw,450px);aspect-ratio:auto!important;overflow:visible!important;border-radius:0!important}
 .c3d-glow{position:absolute;inset:8% 4%;background:center/cover no-repeat;filter:blur(44px) saturate(1.3);opacity:.55;transform:scale(1.05);transition:background-image .8s;border-radius:40px;z-index:0}
-.c3d{position:absolute;inset:0;perspective:1400px;touch-action:pan-y;user-select:none;z-index:1}
+.c3d{position:absolute;inset:0;overflow:hidden;border-radius:26px;perspective:1400px;touch-action:pan-y;user-select:none;z-index:1}
 .cf-it{transition:transform .85s cubic-bezier(.65,0,.35,1),opacity .6s,filter .6s!important}
 .c3d-arr{position:absolute;top:50%;translate:0 -50%;z-index:20;width:44px;height:44px;border-radius:50%;border:0;background:rgb(255 255 255 / .9);color:var(--fg);font-size:18px;cursor:pointer;box-shadow:0 10px 24px -10px rgb(10 30 60 / .45);transition:transform .2s,background .2s,color .2s}
 .c3d-arr:hover{background:var(--fg);color:#fff}
@@ -1774,7 +1774,7 @@ section.route{position:relative;height:100vh;height:100svh;overflow:hidden;backg
 .rt-a{fill:url(#rtG)}
 .rt-l0{fill:none;stroke:color-mix(in srgb,var(--blue) 20%,transparent);stroke-width:2;stroke-dasharray:3 8;stroke-linecap:round}
 .rt-l1{fill:none;stroke:var(--blue);stroke-width:3;stroke-linecap:round}
-.rt-walker{position:absolute;left:0;top:0;z-index:4;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:var(--blue);border:3px solid #fff;box-shadow:0 0 0 8px color-mix(in srgb,var(--blue) 18%,transparent),0 6px 16px color-mix(in srgb,var(--blue) 50%,transparent);pointer-events:none}
+.rt-walker{opacity:0;visibility:hidden;position:absolute;left:0;top:0;z-index:4;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:var(--blue);border:3px solid #fff;box-shadow:0 0 0 8px color-mix(in srgb,var(--blue) 18%,transparent),0 6px 16px color-mix(in srgb,var(--blue) 50%,transparent);pointer-events:none}
 section.route.rt-static{height:auto;padding-block:clamp(60px,8vw,110px) 40px}
 .route.rt-static .rt-head,.route.rt-static .rt-now{position:static;padding-inline:var(--gut,20px)}
 .route.rt-static .rt-now{text-align:left;margin-top:16px}
@@ -2688,7 +2688,7 @@ V.home.init=root=>{
   place();text(true);timer();cleanups.push(()=>{clearTimeout(tm);removeEventListener('resize',rs);gsap.killTweensOf(bar)})})();
  // ===== 3D-карусель фото в «О нас» =====
  (()=>{const cf=$('#cf',root);if(!cf)return;const it=$$('.cf-it',cf),n=it.length,glow=$('.c3d-glow',cf.parentElement);let cur=0,tm=0,auto=!RM;
-  const lay=()=>{it.forEach((e,i)=>{let d=(i-cur+n)%n;if(d>n/2)d-=n;const a=Math.abs(d);e.style.transform=`translateX(${d*40}%) scale(${1-a*.13}) rotateY(${-d*24}deg)`;e.style.opacity=a>2?0:1;e.style.zIndex=10-a;e.style.filter=a?`brightness(${1-a*.18})`:'none';e.classList.toggle('on',d===0)});
+  const lay=()=>{it.forEach((e,i)=>{let d=(i-cur+n)%n;if(d>n/2)d-=n;const a=Math.abs(d);e.style.transform=`translateX(${d*36}%) scale(${1-a*.14}) rotateY(${-d*22}deg)`;e.style.opacity=a>1?0:1;e.style.zIndex=10-a;e.style.filter=a?`brightness(${1-a*.18})`:'none';e.classList.toggle('on',d===0)});
    if(glow){const im=$('img',it[cur]);if(im)glow.style.backgroundImage=`url('${im.currentSrc||im.src}')`}};
   const go=i=>{cur=(i+n)%n;lay();clearTimeout(tm);if(auto)tm=setTimeout(()=>{if(cf.isConnected)go(cur+1)},3600)};
   it.forEach((e,i)=>e.onclick=()=>{auto=false;go(i)});
@@ -2717,13 +2717,13 @@ V.home.init=root=>{
    $('.rt-l0',prof).setAttribute('d',dd);l1.setAttribute('d',dd);$('.rt-a',prof).setAttribute('d',dd+` L${W} ${H} L0 ${H}Z`);len=l1.getTotalLength();l1.style.strokeDasharray=len;LUT=[];for(let k=0;k<=500;k++){const l=len*k/500,q=l1.getPointAtLength(l);LUT.push([q.x,q.y,l])}PT=prof.offsetTop;last=-1};
   let LUT=[],PT=0,last=-1,lastH=-1;
   const upd=()=>{if(!len||!LUT.length)return;const px=gsap.getProperty(prof,'x'),cx=innerWidth*.5-px;let lo=0,hi=LUT.length-1;while(hi-lo>1){const m=(lo+hi)>>1;LUT[m][0]<cx?lo=m:hi=m}
-   const pt=LUT[lo];l1.style.strokeDashoffset=len-pt[2];gsap.set(walker,{x:pt[0]+px,y:PT+pt[1]});
+   const pt=LUT[lo];l1.style.strokeDashoffset=len-pt[2];gsap.set(walker,{x:pt[0]+px,y:PT+pt[1],autoAlpha:PT>sec.clientHeight*.5?1:0});
    let bi=0,bd=1e9,h=ALT[0][2];P.forEach((q,i)=>{const d=Math.abs(q[0]-cx);if(d<bd){bd=d;bi=i}});
    if(cx>=P[P.length-1][0])h=ALT[P.length-1][2];else for(let i=0;i<P.length-1;i++)if(cx>=P[i][0]&&cx<P[i+1][0]){const t=(cx-P[i][0])/(P[i+1][0]-P[i][0]),e=t*t*(3-2*t);h=ALT[i][2]+(ALT[i+1][2]-ALT[i][2])*e;break}
    const hr=Math.round(h/10);if(hr!==lastH||bi!==last){lastH=hr;setNow(h,bi)}if(bi!==last){last=bi;days.forEach((d,i)=>d.classList.toggle('cur',i===bi))}};
   ctx.add(()=>{build();
    const dist=()=>Math.max(0,track.scrollWidth-innerWidth);
-   const tl=gsap.timeline({scrollTrigger:{trigger:sec,start:'top top',end:()=>'+='+dist()*(innerWidth<=700?.75:1.1),scrub:innerWidth<=700?.4:.8,pin:true,anticipatePin:1,invalidateOnRefresh:true,onRefresh:()=>{build();upd()},onUpdate:upd}});
+   const tl=gsap.timeline({scrollTrigger:{trigger:sec,start:'top top',end:()=>'+='+dist()*(innerWidth<=700?.75:1.1),scrub:innerWidth<=700?.4:.8,pin:true,anticipatePin:1,invalidateOnRefresh:true,onRefresh:()=>{build();upd()},onUpdate:upd,onToggle:st=>sec.classList.toggle('rt-on',st.isActive)}});
    tl.to([track,prof],{x:()=>-dist(),ease:'none'},0).to('#rtBig',{x:()=>-dist()*.35,ease:'none'},0);
    days.forEach(d=>{const ph=$('.rt-ph',d);
     gsap.fromTo(ph,{clipPath:'inset(100% 0% 0% 0% round 22px)'},{clipPath:'inset(0% 0% 0% 0% round 22px)',ease:'power3.out',scrollTrigger:{trigger:d,containerAnimation:tl,start:'left 95%',end:'left 60%',scrub:true}});
