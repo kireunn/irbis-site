@@ -1559,6 +1559,9 @@ body.menu-open .wa-fab,.lb.open~.wa-fab{display:none}
 .menu-open .hdr .logo .lm-w{display:block!important}.menu-open .hdr .logo .lm-d{display:none!important}
 .menu-open .burger{background:#fff!important;color:#0F2A4A!important}
 
+/* полоска ромбов и черта у меток убраны */
+.orn-band,.nf-card::before{display:none!important;content:none!important}
+.eyebrow::before{display:none!important;content:none!important}
 /* ===== Фоны разделов v3: чистые голубые переливы (только соседние оттенки — не сереют), орнаментов нет ===== */
 .orn-wm,.mn-orn{display:none!important}
 .c3d-glow{display:none!important}
@@ -3068,7 +3071,7 @@ V.contact=()=>`<section class="ct-hero">${ph('Озеро Кель-Суу','ct-bg
    <p>Расскажите, что хочется увидеть, — ответим в течение дня и соберём поездку под вас.</p>
    <ul class="ct-list">${[['wa','WhatsApp','+996 000 000 000'],['mail','Почта','info@example.kg'],['ig','Instagram','@irbis.travel'],['pin','Офис','Бишкек, ул. Примерная, 1']].map(([k,l,v],i)=>`<li class="rv" style="--d:${.05+i*.06}s"><span class="ct-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${CTI[k]}</svg></span><span class="ct-t"><small>${l}</small><b>${v}</b></span>${k!=='pin'?`<button type="button" class="ct-copy" data-copy="${v}">Копировать</button>`:''}</li>`).join('')}</ul>
   </div>
-  <form class="ct-form rv" id="cForm" novalidate style="--d:.12s"><i class="orn-band" aria-hidden="true"></i><h3>Заявка на поездку</h3>
+  <form class="ct-form rv" id="cForm" novalidate style="--d:.12s"><h3>Заявка на поездку</h3>
    <div class="row2"><div class="inp"><label for="cName">Имя</label><input id="cName" required autocomplete="name"></div><div class="inp"><label for="cMail">Почта</label><input id="cMail" type="email" required autocomplete="email"></div></div>
    <div class="inp"><label for="cTour">Выберите тур</label><select id="cTour"><option value="">Выберите</option>${TOURS.map(x=>`<option>${x.t}</option>`).join('')}<option>Свой маршрут</option></select></div>
    <div class="row2"><div class="inp"><label for="cDate">Дата</label><input id="cDate" type="date"></div><div class="inp"><label for="cN">Сколько вас</label><div class="ct-step"><button type="button" data-n="-1" aria-label="Меньше">−</button><output id="cN">2</output><button type="button" data-n="1" aria-label="Больше">+</button></div></div></div>
