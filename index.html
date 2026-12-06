@@ -1462,11 +1462,11 @@ body.menu-open .wa-fab,.lb.open~.wa-fab{display:none}
 .hs2-bgs{display:none}
 .hs3-stage{position:absolute;inset:0;z-index:0}
 .hs3-it{position:absolute;left:0;top:0;width:100%;height:100%;overflow:hidden;will-change:left,top,width,height;cursor:pointer;box-shadow:0 18px 40px -18px rgb(0 0 0 / .6)}
-.hs3-it.on{cursor:default;box-shadow:none}
+.hs3-it{transition:box-shadow .9s ease}.hs3-it.on{cursor:default;box-shadow:0 0 0 rgb(0 0 0 / 0)}
 .hs3-it .ph{position:absolute;inset:0;height:100%}
 .hs3-it img{transition:transform 1.2s var(--ease)}
 .hs3-it:not(.on):hover img{transform:scale(1.08)}
-.hs3-it.on img{animation:hs2zoom 9s linear both}
+.hs3-it img{transform-origin:50% 50%}
 .hs3-sh{position:absolute;inset:0;background:linear-gradient(180deg,rgb(10 25 45 / .5),rgb(10 25 45 / .16) 38%,rgb(10 25 45 / .2) 60%,rgb(10 25 45 / .62));pointer-events:none}
 .hs3-lb{position:absolute;left:10px;right:10px;bottom:9px;color:#fff;font-size:12.5px;font-weight:600;line-height:1.15;text-shadow:0 1px 8px rgb(0 0 0 / .6);pointer-events:none}
 .hs3-it::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 50%,rgb(0 0 0 / .55));pointer-events:none;opacity:1;transition:opacity .4s}
@@ -1611,6 +1611,14 @@ body.menu-open .wa-fab,.lb.open~.wa-fab{display:none}
  .pb-q{font-size:30px}
  .tint::before,.navysec::before{left:calc(50% - 50vw + 8px);width:calc(100vw - 16px);border-radius:24px}
 }
+/* ===== Заголовок шапки: читается на любом фото ===== */
+.hero2:has(.hs3-stage) .hero2-copy::before{content:"";position:absolute;left:50%;top:46%;width:min(1100px,96vw);height:115%;translate:-50% -50%;z-index:-1;pointer-events:none;
+ background:radial-gradient(closest-side,rgb(8 22 40 / .55),rgb(8 22 40 / .28) 55%,transparent);filter:blur(10px)}
+.hero2:has(.hs3-stage) .hero2-title{font-size:clamp(40px,5.8vw,92px)!important;font-weight:800!important;text-transform:uppercase;letter-spacing:-.015em!important;line-height:.98!important;max-width:18ch!important;
+ text-shadow:0 2px 6px rgb(0 0 0 / .25),0 12px 44px rgb(0 0 0 / .35)!important}
+.hero2:has(.hs3-stage) .hero2-copy p{font-size:clamp(16px,1.35vw,19px)!important;font-weight:500;opacity:1!important;text-shadow:0 1px 3px rgb(0 0 0 / .4),0 4px 22px rgb(0 0 0 / .45)!important}
+@media(min-width:701px){.hero2:has(.hs3-stage) .hero2-copy{padding-top:clamp(110px,15vh,160px)!important;align-self:start!important}}
+@media(max-width:700px){.hero2:has(.hs3-stage) .hero2-title{font-size:clamp(28px,8vw,36px)!important}.hero2:has(.hs3-stage) .hero2-copy::before{width:120vw;height:130%}}
 /* ===== Полоска прогресса ===== */
 #sprog{position:fixed;left:0;right:0;top:0;height:3px;z-index:60;background:linear-gradient(90deg,var(--blue),#7fb2ff);transform:scaleX(0);transform-origin:left;pointer-events:none}
 .fd-more{display:none}
@@ -2747,14 +2755,15 @@ V.home.init=root=>{
   const P=(o,g)=>o===0?{left:0,top:0,width:g.W,height:g.H,borderRadius:0}:{left:g.x1+(Math.min(o,4)-1)*(g.cw+g.gap),top:g.y,width:g.cw,height:g.ch,borderRadius:mobR(g)};
   const mobR=g=>g.W<=700?12:16;
   const off=i=>(i-cur+n)%n;
+  const zoom=e=>{const im=$('img',e);if(!im||RM)return;gsap.killTweensOf(im);gsap.fromTo(im,{scale:1.1},{scale:1,duration:9,ease:'power1.out'})};const unzoom=e=>{const im=$('img',e);if(im){gsap.killTweensOf(im);gsap.to(im,{scale:1,duration:.6,ease:'power2.out'})}};
   const place=()=>{const g=G();it.forEach((e,i)=>{const o=off(i);gsap.set(e,{...P(o,g),zIndex:o===0?1:3,autoAlpha:o>3?0:1});gsap.set($('.hs3-sh',e),{opacity:o===0?1:0});gsap.set($('.hs3-lb',e),{opacity:o===0?0:1});e.classList.toggle('on',o===0)})};
   const text=(first)=>{const nm=HS2[cur][0],sw=()=>{$('.hs2-reg',cap).textContent=reg(nm);$('.hs2-name',cap).textContent=trText(nm);num.textContent=String(cur+1).padStart(2,'0')};
    if(first||RM){sw();return}gsap.to(cap.children,{y:-16,autoAlpha:0,duration:.3,stagger:.04,ease:'power2.in',onComplete:()=>{sw();gsap.fromTo(cap.children,{y:22,autoAlpha:0},{y:0,autoAlpha:1,duration:.7,stagger:.07,ease:'power3.out'})}})};
   const timer=()=>{clearTimeout(tm);gsap.killTweensOf(bar);gsap.set(bar,{scaleX:0});if(!auto)return;gsap.to(bar,{scaleX:1,duration:DUR/1000,ease:'none'});tm=setTimeout(()=>{if(!box.isConnected)return;if(paused||document.hidden){timer();return}go(cur+1,1)},DUR)};
-  const go=(to,dir)=>{to=(to+n)%n;if(busy||to===cur)return;busy=true;const g=G(),old=cur,dur=RM?0:1.15;cur=to;const tl=gsap.timeline({defaults:{ease:'power3.inOut'},onComplete:()=>{busy=false;place();timer()}});
-   if(dir>0){const inc=it[to];gsap.set(inc,{zIndex:2});tl.to(inc,{...P(0,g),duration:dur},0).to($('.hs3-sh',inc),{opacity:1,duration:dur*.8},0).to($('.hs3-lb',inc),{opacity:0,duration:.25},0);
+  const go=(to,dir)=>{to=(to+n)%n;if(busy||to===cur)return;busy=true;const g=G(),old=cur,dur=RM?0:1.3;cur=to;const tl=gsap.timeline({defaults:{ease:'expo.inOut'},onComplete:()=>{busy=false;place();timer()}});
+   if(dir>0){const inc=it[to];gsap.set(inc,{zIndex:2});inc.classList.add('on');zoom(inc);tl.to(inc,{...P(0,g),duration:dur},0).to($('.hs3-sh',inc),{opacity:1,duration:dur*.8},0).to($('.hs3-lb',inc),{opacity:0,duration:.25},0);
     it.forEach((e,i)=>{if(i===to||i===old)return;const o=off(i);if(o>3){tl.set(e,{autoAlpha:0},0);return}if(off(i)===3&&(i-old+n)%n>3)gsap.set(e,{...P(4,g),autoAlpha:0});tl.to(e,{...P(o,g),autoAlpha:1,duration:dur*.85},.08+(o-1)*.06)})}
-   else{const outEl=it[old],inc=it[to];gsap.set(inc,{...P(0,g),zIndex:1,autoAlpha:1});gsap.set($('.hs3-sh',inc),{opacity:1});gsap.set($('.hs3-lb',inc),{opacity:0});gsap.set(outEl,{zIndex:2});
+   else{const outEl=it[old],inc=it[to];gsap.set(inc,{...P(0,g),zIndex:1,autoAlpha:1});inc.classList.add('on');zoom(inc);outEl.classList.remove('on');unzoom(outEl);gsap.set($('.hs3-sh',inc),{opacity:1});gsap.set($('.hs3-lb',inc),{opacity:0});gsap.set(outEl,{zIndex:2});
     tl.to(outEl,{...P(1,g),duration:dur},0).to($('.hs3-sh',outEl),{opacity:0,duration:dur*.8},0).to($('.hs3-lb',outEl),{opacity:1,duration:.4},dur*.7);
     it.forEach((e,i)=>{if(i===to||i===old)return;const o=off(i);tl.to(e,{...P(o,g),autoAlpha:o>3?0:1,duration:dur*.85},.06)})}
    text(false)};
@@ -2770,7 +2779,7 @@ V.home.init=root=>{
   const rs=()=>{if(!busy)place()};addEventListener('resize',rs);
   // заранее подгружаем все фото мест
   $$('img',stage).forEach(i=>{i.loading='eager'});
-  place();text(true);timer();cleanups.push(()=>{clearTimeout(tm);removeEventListener('resize',rs);gsap.killTweensOf(bar)})})();
+  place();zoom(it[cur]);text(true);timer();cleanups.push(()=>{clearTimeout(tm);removeEventListener('resize',rs);gsap.killTweensOf(bar)})})();
  // ===== 3D-карусель фото в «О нас» =====
  (()=>{const cf=$('#cf',root);if(!cf)return;const it=$$('.cf-it',cf),n=it.length,glow=$('.c3d-glow',cf.parentElement);let cur=0,tm=0,auto=!RM;
   const lay=()=>{it.forEach((e,i)=>{let d=(i-cur+n)%n;if(d>n/2)d-=n;const a=Math.abs(d);e.style.transform=`translateX(${d*36}%) scale(${1-a*.14}) rotateY(${-d*22}deg)`;e.style.opacity=a>1?0:1;e.style.zIndex=10-a;e.style.filter=a?`brightness(${1-a*.18})`:'none';e.classList.toggle('on',d===0)});
