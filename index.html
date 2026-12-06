@@ -1559,19 +1559,23 @@ body.menu-open .wa-fab,.lb.open~.wa-fab{display:none}
 .menu-open .hdr .logo .lm-w{display:block!important}.menu-open .hdr .logo .lm-d{display:none!important}
 .menu-open .burger{background:#fff!important;color:#0F2A4A!important}
 
-/* ===== Фоны разделов v2: светлые «северные» переливы (небо, ледник, лаванда, рассвет), без оранжевого; орнаменты убраны ===== */
+/* ===== Фоны разделов v3: чистые голубые переливы (только соседние оттенки — не сереют), орнаментов нет ===== */
 .orn-wm,.mn-orn{display:none!important}
-.bgx.flow{background:
- radial-gradient(42% 52% at 16% 26%,rgb(120 180 255 / .22),transparent 70%),
- radial-gradient(36% 46% at 84% 18%,rgb(110 215 205 / .18),transparent 70%),
- radial-gradient(44% 54% at 66% 84%,rgb(175 160 255 / .16),transparent 70%),
- radial-gradient(30% 40% at 28% 86%,rgb(255 196 214 / .14),transparent 70%)!important;
- background-size:170% 170%!important;filter:none!important;animation:bgflow 26s ease-in-out infinite alternate}
-.bgx.flow.a{background-position:20% 30%}
+.c3d-glow{display:none!important}
+.bgx.blur{display:none!important}
+.bgx.flow{opacity:1!important;filter:none!important;background:
+ radial-gradient(46% 56% at 14% 24%,rgb(150 200 255 / .32),transparent 70%),
+ radial-gradient(38% 48% at 86% 20%,rgb(140 230 240 / .26),transparent 70%),
+ radial-gradient(46% 56% at 64% 86%,rgb(170 185 255 / .24),transparent 70%),
+ linear-gradient(180deg,#f7fbff,#eef5ff)!important;
+ background-size:170% 170%,170% 170%,170% 170%,100% 100%!important;animation:bgflow 26s ease-in-out infinite alternate}
 .bgx.flow.b{animation-duration:32s;animation-direction:alternate-reverse}
 .bgx.flow.c{animation-duration:22s}
-.bgx.flow.d{animation-duration:30s;animation-direction:alternate-reverse;background-position:70% 60%}
-@media(max-width:700px){.bgx.flow{opacity:.55;background-size:220% 160%!important;animation-duration:40s}}
+.bgx.flow.d{animation-duration:30s;animation-direction:alternate-reverse}
+@media(max-width:700px){.bgx.flow{background:
+ radial-gradient(60% 40% at 20% 20%,rgb(150 200 255 / .26),transparent 70%),
+ radial-gradient(60% 40% at 80% 80%,rgb(140 230 240 / .2),transparent 70%),
+ linear-gradient(180deg,#f7fbff,#f1f7ff)!important;background-size:100% 100%!important;animation:none}}
 /* ===== Полоска прогресса ===== */
 #sprog{position:fixed;left:0;right:0;top:0;height:3px;z-index:60;background:linear-gradient(90deg,var(--blue),#7fb2ff);transform:scaleX(0);transform-origin:left;pointer-events:none}
 .fd-more{display:none}
