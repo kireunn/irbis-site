@@ -1526,30 +1526,38 @@ body.menu-open .wa-fab,.lb.open~.wa-fab{display:none}
 .nf-card h2::before{content:"";display:block;width:52px;aspect-ratio:451/430;margin-bottom:14px;background:var(--o2) center/contain no-repeat}
 @media(prefers-reduced-motion:reduce){.orn-div i,.orn-hero{animation:none}}
 
-/* ===== Скрапбук ===== */
-.scrap{overflow:clip}
-.scrap-head{display:grid;gap:8px;margin-bottom:clamp(10px,2vw,24px)}
-.scrap-head h2{margin:0;font-size:clamp(30px,4.4vw,60px);font-weight:700;text-transform:uppercase;line-height:1}
-.scrap-head p{margin:0}
-.scrap-board{position:relative;aspect-ratio:16/9.2;max-width:1180px;margin:0 auto}
-.sp{position:absolute;left:var(--x);top:var(--y);width:var(--w);rotate:var(--r);margin:0;will-change:transform}
-.sp.torn{filter:drop-shadow(0 10px 14px rgb(15 30 50 / .22))}
-.sp.stk{filter:drop-shadow(2px 0 0 #fff) drop-shadow(-2px 0 0 #fff) drop-shadow(0 2px 0 #fff) drop-shadow(0 -2px 0 #fff) drop-shadow(0 10px 14px rgb(15 30 50 / .3));z-index:3;transition:scale .4s var(--ease)}
-.sp.stk:hover{scale:1.05}
-.sp.pol{background:#fff;padding:10px 10px 0;box-shadow:0 18px 34px -16px rgb(15 30 50 / .45);z-index:2}
-.sp.pol img{display:block;width:100%;aspect-ratio:1;object-fit:cover}
-.sp.pol figcaption{font-family:Caveat,cursive;font-size:clamp(18px,1.8vw,26px);color:#2a3442;text-align:center;padding:6px 4px 10px;line-height:1.1}
-.tape{position:absolute;left:50%;top:-14px;width:46%;height:26px;translate:-50% 0;rotate:-4deg;background:rgb(250 238 200 / .82);box-shadow:0 2px 6px rgb(0 0 0 / .12);z-index:1;
- -webkit-mask:linear-gradient(90deg,transparent 0 3px,#000 3px calc(100% - 3px),transparent 0),repeating-linear-gradient(180deg,#000 0 3px,transparent 3px 5px);-webkit-mask-composite:source-over}
-.tape.l{left:18%;rotate:8deg}
-.sp.orn-st{aspect-ratio:228/221;background:var(--o3) center/contain no-repeat;z-index:4}
-@media(max-width:700px){.scrap-board{aspect-ratio:3/4}.sp{left:var(--mx);top:var(--my);width:var(--mw)}.sp.pol{padding:7px 7px 0}}
-/* наклейки по краям разделов */
-.edge-stk{position:absolute;z-index:3;pointer-events:none;filter:drop-shadow(2px 0 0 #fff) drop-shadow(-2px 0 0 #fff) drop-shadow(0 2px 0 #fff) drop-shadow(0 -2px 0 #fff) drop-shadow(0 12px 16px rgb(15 30 50 / .3))}
-.nf7{position:relative}
-.es-nf{width:clamp(120px,14vw,200px);right:clamp(10px,4vw,60px);top:-40px;rotate:6deg}
-.es-trv{width:clamp(80px,8vw,120px);right:var(--gut,20px);top:10px;rotate:-5deg}
-@media(max-width:700px){.es-nf{width:100px;top:-30px;right:12px}.es-trv{width:64px;top:0}}
+/* мелкие орнаменты рядом с текстом убраны по просьбе Эрика — остаются только крупные на фоне (.orn-wm) */
+.eyebrow::before{content:""!important;background:var(--blue)!important;width:18px!important;height:2px!important;border-radius:2px!important;-webkit-mask:none!important;mask:none!important}
+.ct-l .eyebrow::before{background:#fff!important}
+.fd-photo::before,.nf-card h2::before{content:none!important}
+.orn-wm{opacity:.2!important}
+/* ===== Мобильное меню: тёмно-синее, фото юрт, крупный орнамент ===== */
+.mnav{background:#0F2A4A!important;color:#fff;isolation:isolate}
+.mnav>.mn-bg{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;opacity:1!important;transform:none!important;animation:none!important}
+.mn-bg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.38;transform:scale(1.18);transition:transform 1.6s cubic-bezier(.22,1,.36,1)}
+.menu-open .mn-bg img{transform:scale(1)}
+.mn-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgb(15 42 74 / .5) 0%,rgb(15 42 74 / .82) 45%,#0F2A4A 85%)}
+.mn-orn{position:absolute;z-index:1;right:-110px;bottom:-80px;width:360px;aspect-ratio:1;background:var(--o1) center/contain no-repeat;opacity:.16;animation:ornspin 90s linear infinite}
+.mn-orn.b{right:auto;left:-120px;bottom:auto;top:18%;width:260px;aspect-ratio:451/430;background-image:var(--o2);opacity:.12;animation-direction:reverse}
+.mnav a.mn-i,.mnav a.mn-i span{color:#fff!important;border-bottom-color:rgb(255 255 255 / .12)!important}
+.mn-i i{color:#E2A94C}
+.mn-i small{background:rgb(255 255 255 / .12)!important;color:#fff!important}
+.mn-i b{color:#E2A94C}
+.mn-i span{transition:transform .3s cubic-bezier(.22,1,.36,1)}
+.mn-i:active span{transform:translateX(8px)}
+.mnav a.mn-i.cur,.mnav a.mn-i.cur span{color:#9cc4ff!important}.mn-i.cur b{opacity:1;transform:none}
+.mnav .mn-feat{background:rgb(255 255 255 / .09)!important;border-color:rgb(255 255 255 / .16)!important;box-shadow:0 20px 40px -24px rgb(0 0 0 / .6);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.mnav .mn-fb b{color:#fff!important}.mnav .mn-fb small{color:rgb(255 255 255 / .72)!important}.mn-fb u{color:#9cc4ff}
+.mnav .mn-soc span{color:rgb(255 255 255 / .7)!important}
+.mnav .mn-soc button{background:rgb(255 255 255 / .1)!important;border-color:rgb(255 255 255 / .2)!important;color:#fff!important}
+.mnav .mn-soc button[data-go="wa"]{background:#25d366!important;border-color:#25d366!important}
+.mnav .langs.m{background:rgb(255 255 255 / .08)!important;border-color:rgb(255 255 255 / .14)!important}
+.mnav .langs.m button{color:rgb(255 255 255 / .8)!important;background:transparent!important}
+.mnav .langs.m button[aria-pressed="true"]{background:#fff!important;color:#0F2A4A!important}
+.mnav a.btn{background:#fff!important;color:#0F2A4A!important}
+.menu-open .hdr{background:rgb(15 42 74 / .72)!important;box-shadow:none!important;color:#fff!important;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.menu-open .hdr .logo .lm-w{display:block!important}.menu-open .hdr .logo .lm-d{display:none!important}
+.menu-open .burger{background:#fff!important;color:#0F2A4A!important}
 
 /* ===== Полоска прогресса ===== */
 #sprog{position:fixed;left:0;right:0;top:0;height:3px;z-index:60;background:linear-gradient(90deg,var(--blue),#7fb2ff);transform:scaleX(0);transform-origin:left;pointer-events:none}
@@ -2055,6 +2063,7 @@ s.was{color:var(--muted);font-weight:500;text-decoration-thickness:1.5px;margin-
 </header>
 
 <nav class="mnav" id="mnav" aria-label="Меню">
+  <div class="mn-bg" aria-hidden="true"><img src="img/sk-1480-s.webp" alt=""><i class="mn-orn"></i><i class="mn-orn b"></i></div>
   <div class="mn-list"><a href="#home" class="mn-i"><i>01</i><span>Главная</span><b>→</b></a><a href="#tours" class="mn-i"><i>02</i><span>Туры</span><small id="mnT"></small><b>→</b></a><a href="#places" class="mn-i"><i>03</i><span>Места</span><small id="mnP"></small><b>→</b></a><a href="#services" class="mn-i"><i>04</i><span>Услуги</span><b>→</b></a><a href="#mates" class="mn-i"><i>05</i><span>Попутчики</span><b>→</b></a><a href="#reviews" class="mn-i"><i>06</i><span>Отзывы</span><b>→</b></a><a href="#about" class="mn-i"><i>07</i><span>О нас</span><b>→</b></a><a href="#contact" class="mn-i"><i>08</i><span>Контакты</span><b>→</b></a></div>
   <a href="#tour-trails8" class="mn-feat" id="mnFeat"></a>
   <div class="mn-soc"><span>Мы на связи</span><div><button type="button" data-go="wa" aria-label="WhatsApp">WA</button><button type="button" data-go="ig" aria-label="Instagram">IG</button><button type="button" data-go="tt" aria-label="TikTok">TT</button><button type="button" data-go="mail" aria-label="Почта">@</button></div></div>
@@ -2067,7 +2076,7 @@ s.was{color:var(--muted);font-weight:500;text-decoration-thickness:1.5px;margin-
 <div class="pre pre-photo">
   <img class="pre-bg" src="img/jo-8156.webp" alt="" loading="lazy" decoding="async">
   <div class="wrap">
-    <div><div class="orn-row" aria-hidden="true"><i></i><i></i><i></i></div><h2>Спланируем поездку вместе</h2><p>Расскажите о датах и интересах — поможем с маршрутом, ночёвками и сметой.</p></div>
+    <div><h2>Спланируем поездку вместе</h2><p>Расскажите о датах и интересах — поможем с маршрутом, ночёвками и сметой.</p></div>
     <div class="cta"><a href="#plan" class="btn btn-accent">Собрать маршрут <span class="arr">→</span></a><small>Бесплатно · ответим в течение дня</small></div>
   </div>
 </div>
@@ -2565,7 +2574,7 @@ V.home=()=>`
  <div class="hero2-shade"></div>
  ${hs2HTML()}
  <div class="hero2-copy wrap">
-  <i class="orn-hero" aria-hidden="true"></i><h1 class="hero2-title">Откройте настоящий Кыргызстан с Irbis Expeditions</h1>
+  <h1 class="hero2-title">Откройте настоящий Кыргызстан с Irbis Expeditions</h1>
   <p>От далёких горных долин до высокогорных озёр — откройте захватывающие пейзажи и богатое культурное наследие кыргызского народа.</p>
  </div>
  <form class="hsearch" id="hs">
@@ -2589,40 +2598,21 @@ V.home=()=>`
  </div>
 </section>
 
-<div class="orn-div" aria-hidden="true"><i class="g"></i></div>
-<section class="sec tight trv hasbg" id="travelers"><img class="edge-stk es-trv" src="img/sc-sh-1764.webp" alt="" aria-hidden="true" loading="lazy" aria-label="Наши путешественники"><div class="bgx flow b" aria-hidden="true"></div>
+<section class="sec tight trv hasbg" id="travelers"> aria-label="Наши путешественники"><div class="bgx flow b" aria-hidden="true"></div>
  <div class="wrap trv-head rv"><span class="eyebrow">Irbis Expeditions</span><h2>Наши путешественники</h2></div>
  <div class="trv-rows">${(()=>{const A=['ks-1473','sh-1764','eg-2029','fk-7350','sz-2092','ar-3063','1475'],B=['horse','km-0002','ar-5164','ks-8894','sh-4586','jo-8174','eg-6858'];
   const row=(L,cls)=>`<div class="trv-row ${cls}"><div class="trv-set">${L.map(k=>`<span class="trv-ph">${ph('','',PIMG(k))}</span>`).join('')}</div><div class="trv-set" aria-hidden="true">${L.map(k=>`<span class="trv-ph">${ph('','',PIMG(k))}</span>`).join('')}</div></div>`;
   return row(A,'')+row(B,'rev')})()}</div>
 </section>
 
-<section class="sec scrap hasbg" id="scrap" aria-label="Кыргызстан кусочками"><div class="bgx flow c" aria-hidden="true"></div>
- <div class="wrap scrap-head rv"><span class="eyebrow">Наш альбом</span><h2>Кыргызстан кусочками</h2><p class="muted">Горы, юрты, лошади и люди, которых встречаешь по дороге.</p></div>
- <div class="wrap"><div class="scrap-board" id="scrapBoard">
-  <img class="sp torn" style="--x:0%;--y:4%;--w:58%;--r:-2deg;--s:.6;--mx:-4%;--my:2%;--mw:96%" src="img/sm-jo-8156.webp" alt="Пики Джеты-Огуза" loading="lazy">
-  <figure class="sp pol" style="--x:66%;--y:0%;--w:27%;--r:4deg;--s:1;--mx:52%;--my:20%;--mw:46%"><span class="tape"></span><img src="${PIMG('ks-8655')}" alt="Кель-Суу" loading="lazy"><figcaption data-noi18n>${trText('Кель-Суу')} · 3500 м</figcaption></figure>
-  <img class="sp torn" style="--x:44%;--y:50%;--w:56%;--r:1.5deg;--s:.8;--mx:4%;--my:58%;--mw:94%" src="img/sm-sz-2092.webp" alt="Каньон Сказка" loading="lazy">
-  <figure class="sp pol" style="--x:2%;--y:44%;--w:25%;--r:-5deg;--s:1.2;--mx:2%;--my:30%;--mw:46%"><span class="tape l"></span><img src="${PIMG('1480')}" alt="Сон-Куль" loading="lazy"><figcaption data-noi18n>${trText('Сон-Куль')} · 3016 м</figcaption></figure>
-  <img class="sp stk" style="--x:28%;--y:22%;--w:20%;--r:-3deg;--s:1.6;--mx:30%;--my:-2%;--mw:34%" src="img/sc-eg-2029.webp" alt="Беркутчи на конях" loading="lazy">
-  <img class="sp torn" style="--x:30%;--y:82%;--w:34%;--r:-1deg;--s:.5;--mx:8%;--my:88%;--mw:60%" src="img/sm-jo-7098.webp" alt="Красные скалы Джеты-Огуза" loading="lazy">
-  <img class="sp stk" style="--x:86%;--y:56%;--w:11%;--r:4deg;--s:1.4;--mx:74%;--my:72%;--mw:22%" src="img/sc-ks-1473.webp" alt="Путешественник на Кель-Суу" loading="lazy">
-  <img class="sp stk" style="--x:63%;--y:80%;--w:12%;--r:-4deg;--s:1.8;--mx:62%;--my:90%;--mw:22%" src="img/sc-sk-horse.webp" alt="Лошадь у озера" loading="lazy">
-  <img class="sp stk" style="--x:6%;--y:86%;--w:26%;--r:2deg;--s:1;--mx:-2%;--my:50%;--mw:46%" src="img/sc-sk-1480.webp" alt="Юрты Сон-Куля" loading="lazy">
-  <i class="sp orn-st" style="--x:52%;--y:6%;--w:7%;--r:12deg;--s:2;--mx:84%;--my:6%;--mw:13%" aria-hidden="true"></i>
- </div></div>
-</section>
-<div class="orn-div" aria-hidden="true"><i></i></div>
 <section class="sec wrap adv hasbg" id="adventure"><i class="orn-wm o2 tl" aria-hidden="true"></i><div class="bgx flow" aria-hidden="true"></div>
  <h2 class="adv-title rv">Выберите своё приключение</h2>
  ${advBlock('Групповые туры',TOURS.filter(isGroup))}
  ${advBlock('Частные туры',TOURS.filter(x=>!isGroup(x)))}
 </section>
 
-<div class="orn-div" aria-hidden="true"><i class="t"></i></div>
 <section class="sec wrap nf7">
- <img class="edge-stk es-nf" src="img/sc-eg-6858.webp" alt="" aria-hidden="true" loading="lazy">
-<div class="nf-card rv"><i class="orn-wm o3 br" aria-hidden="true"></i><div class="nf-bg" aria-hidden="true">${ph('','',PIMG('jo-8156'))}</div><div class="nf-txt"><h2>Не нашли свой идеальный тур?</h2>
+ <div class="nf-card rv"><i class="orn-wm o3 br" aria-hidden="true"></i><div class="nf-bg" aria-hidden="true">${ph('','',PIMG('jo-8156'))}</div><div class="nf-txt"><h2>Не нашли свой идеальный тур?</h2>
   <p>Мы составим для вас личное путешествие по Кыргызстану — под ваши интересы, даты и бюджет. Выбирайте места, задавайте свой темп, а остальное мы возьмём на себя.</p></div>
   <a href="#plan" class="btn btn-accent nf-btn">Создать свой тур <span class="arr">↗</span></a></div>
 </section>
@@ -2736,9 +2726,6 @@ V.home.init=root=>{
   $$('.c3d-arr',cf.parentElement).forEach(b=>b.onclick=()=>{auto=false;go(cur+ +b.dataset.d)});
   let sx=null;cf.addEventListener('pointerdown',e=>{sx=e.clientX});cf.addEventListener('pointerup',e=>{if(sx==null)return;const dx=e.clientX-sx;sx=null;if(Math.abs(dx)>40){auto=false;go(cur+(dx<0?1:-1))}});
   go(0);cleanups.push(()=>clearTimeout(tm))})();
- // ===== Скрапбук: кусочки слегка «плавают» с разной скоростью =====
- (()=>{const b=$('#scrapBoard',root);if(!b||!ctx||RM||matchMedia('(max-width:700px),(pointer:coarse)').matches)return;
-  ctx.add(()=>{$$('.sp',b).forEach(e=>{const sp=parseFloat(getComputedStyle(e).getPropertyValue('--s'))||1;gsap.fromTo(e,{yPercent:12*sp},{yPercent:-12*sp,ease:'none',scrollTrigger:{trigger:b,start:'top bottom',end:'bottom top',scrub:true}})})})})();
  // ===== Карусели туров: стрелки листают по карточке =====
  $$('.adv-block',root).forEach(bl=>{const tr=$('.adv-track',bl);if(!tr)return;const bs=$$('.adv-arr',bl);
   const st=()=>{bs[0].disabled=tr.scrollLeft<4;bs[1].disabled=tr.scrollLeft+tr.clientWidth>tr.scrollWidth-4};
