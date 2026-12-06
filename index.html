@@ -1559,6 +1559,19 @@ body.menu-open .wa-fab,.lb.open~.wa-fab{display:none}
 .menu-open .hdr .logo .lm-w{display:block!important}.menu-open .hdr .logo .lm-d{display:none!important}
 .menu-open .burger{background:#fff!important;color:#0F2A4A!important}
 
+/* ===== Фоны разделов v2: светлые «северные» переливы (небо, ледник, лаванда, рассвет), без оранжевого; орнаменты убраны ===== */
+.orn-wm,.mn-orn{display:none!important}
+.bgx.flow{background:
+ radial-gradient(42% 52% at 16% 26%,rgb(120 180 255 / .22),transparent 70%),
+ radial-gradient(36% 46% at 84% 18%,rgb(110 215 205 / .18),transparent 70%),
+ radial-gradient(44% 54% at 66% 84%,rgb(175 160 255 / .16),transparent 70%),
+ radial-gradient(30% 40% at 28% 86%,rgb(255 196 214 / .14),transparent 70%)!important;
+ background-size:170% 170%!important;filter:none!important;animation:bgflow 26s ease-in-out infinite alternate}
+.bgx.flow.a{background-position:20% 30%}
+.bgx.flow.b{animation-duration:32s;animation-direction:alternate-reverse}
+.bgx.flow.c{animation-duration:22s}
+.bgx.flow.d{animation-duration:30s;animation-direction:alternate-reverse;background-position:70% 60%}
+@media(max-width:700px){.bgx.flow{opacity:.55;background-size:220% 160%!important;animation-duration:40s}}
 /* ===== Полоска прогресса ===== */
 #sprog{position:fixed;left:0;right:0;top:0;height:3px;z-index:60;background:linear-gradient(90deg,var(--blue),#7fb2ff);transform:scaleX(0);transform-origin:left;pointer-events:none}
 .fd-more{display:none}
@@ -2063,7 +2076,7 @@ s.was{color:var(--muted);font-weight:500;text-decoration-thickness:1.5px;margin-
 </header>
 
 <nav class="mnav" id="mnav" aria-label="Меню">
-  <div class="mn-bg" aria-hidden="true"><img src="img/sk-1480-s.webp" alt=""><i class="mn-orn"></i><i class="mn-orn b"></i></div>
+  <div class="mn-bg" aria-hidden="true"><img src="img/sk-1480-s.webp" alt=""></div>
   <div class="mn-list"><a href="#home" class="mn-i"><i>01</i><span>Главная</span><b>→</b></a><a href="#tours" class="mn-i"><i>02</i><span>Туры</span><small id="mnT"></small><b>→</b></a><a href="#places" class="mn-i"><i>03</i><span>Места</span><small id="mnP"></small><b>→</b></a><a href="#services" class="mn-i"><i>04</i><span>Услуги</span><b>→</b></a><a href="#mates" class="mn-i"><i>05</i><span>Попутчики</span><b>→</b></a><a href="#reviews" class="mn-i"><i>06</i><span>Отзывы</span><b>→</b></a><a href="#about" class="mn-i"><i>07</i><span>О нас</span><b>→</b></a><a href="#contact" class="mn-i"><i>08</i><span>Контакты</span><b>→</b></a></div>
   <a href="#tour-trails8" class="mn-feat" id="mnFeat"></a>
   <div class="mn-soc"><span>Мы на связи</span><div><button type="button" data-go="wa" aria-label="WhatsApp">WA</button><button type="button" data-go="ig" aria-label="Instagram">IG</button><button type="button" data-go="tt" aria-label="TikTok">TT</button><button type="button" data-go="mail" aria-label="Почта">@</button></div></div>
@@ -2586,7 +2599,7 @@ V.home=()=>`
  </form>
 </section>
 
-<section class="sec wrap about7 hasbg" id="about-us"><i class="orn-wm o1 tr" aria-hidden="true"></i><div class="bgx blur" aria-hidden="true" style="--bgimg:url('${PIMG('1480')}')"></div>
+<section class="sec wrap about7 hasbg" id="about-us"><div class="bgx flow a" aria-hidden="true"></div>
  <div class="ab-top"><div class="ab-l"><div class="ab-head rv"><span class="eyebrow">Irbis Expeditions</span><h2>О нас</h2></div>
  <p class="ab-lead rv" style="--d:.06s">В Irbis Expeditions мы создаём путешествия, которые уходят дальше привычных туристических маршрутов. От далёких горных долин и скрытых озёр до традиционных сёл и кочевого наследия — мы хотим, чтобы вы открыли Кыргызстан с разных сторон и увидели страну за пределами её знаменитых мест.</p></div><div class="ab-ph c3d-wrap rv" style="--d:.1s"><div class="c3d-glow" aria-hidden="true"></div><div class="c3d" id="cf">${['sh-1764','ks-1473','eg-2029','fk-7350','ar-3063','1475','sz-2092'].map((k,i)=>`<span class="cf-it" data-i="${i}">${ph('Конный маршрут по долине','',PIMG(k,1))}</span>`).join('')}</div><button type="button" class="c3d-arr l" data-d="-1" aria-label="Предыдущее место">←</button><button type="button" class="c3d-arr r" data-d="1" aria-label="Следующее место">→</button></div></div>
  <div class="founder">
@@ -2605,14 +2618,14 @@ V.home=()=>`
   return row(A,'')+row(B,'rev')})()}</div>
 </section>
 
-<section class="sec wrap adv hasbg" id="adventure"><i class="orn-wm o2 tl" aria-hidden="true"></i><div class="bgx flow" aria-hidden="true"></div>
+<section class="sec wrap adv hasbg" id="adventure"><div class="bgx flow" aria-hidden="true"></div>
  <h2 class="adv-title rv">Выберите своё приключение</h2>
  ${advBlock('Групповые туры',TOURS.filter(isGroup))}
  ${advBlock('Частные туры',TOURS.filter(x=>!isGroup(x)))}
 </section>
 
 <section class="sec wrap nf7">
- <div class="nf-card rv"><i class="orn-wm o3 br" aria-hidden="true"></i><div class="nf-bg" aria-hidden="true">${ph('','',PIMG('jo-8156'))}</div><div class="nf-txt"><h2>Не нашли свой идеальный тур?</h2>
+ <div class="nf-card rv"><div class="nf-bg" aria-hidden="true">${ph('','',PIMG('jo-8156'))}</div><div class="nf-txt"><h2>Не нашли свой идеальный тур?</h2>
   <p>Мы составим для вас личное путешествие по Кыргызстану — под ваши интересы, даты и бюджет. Выбирайте места, задавайте свой темп, а остальное мы возьмём на себя.</p></div>
   <a href="#plan" class="btn btn-accent nf-btn">Создать свой тур <span class="arr">↗</span></a></div>
 </section>
@@ -2627,7 +2640,7 @@ V.home=()=>`
  <div class="rt-walker" id="rtWalker"></div>
 </section>
 
-<section class="sec tight wrap values hasbg"><div class="bgx blur" aria-hidden="true" style="--bgimg:url('${PIMG('ks-8655')}')"></div>
+<section class="sec tight wrap values hasbg"><div class="bgx flow d" aria-hidden="true"></div>
  <div class="v-copy rv"><span class="eyebrow">01 · Наш подход</span><h2>Мы не турагентство — мы ваши друзья в горах</h2><p class="muted">Маленькие группы, гиды, которые здесь выросли, и ночёвки у семей, которые встретят вас чаем с боорсоками.</p><a href="#plan" class="btn btn-accent">Забронировать место</a></div>
  <div class="v-stage rv" style="--d:.08s"><div class="v-track" id="vtrack"></div>
   <div class="v-nav"><button id="vPrev" aria-label="Предыдущие места">← Назад</button><button id="vNext" aria-label="Следующие места">Вперёд →</button></div></div>
@@ -3051,7 +3064,7 @@ V.contact=()=>`<section class="ct-hero">${ph('Озеро Кель-Суу','ct-bg
    <p>Расскажите, что хочется увидеть, — ответим в течение дня и соберём поездку под вас.</p>
    <ul class="ct-list">${[['wa','WhatsApp','+996 000 000 000'],['mail','Почта','info@example.kg'],['ig','Instagram','@irbis.travel'],['pin','Офис','Бишкек, ул. Примерная, 1']].map(([k,l,v],i)=>`<li class="rv" style="--d:${.05+i*.06}s"><span class="ct-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${CTI[k]}</svg></span><span class="ct-t"><small>${l}</small><b>${v}</b></span>${k!=='pin'?`<button type="button" class="ct-copy" data-copy="${v}">Копировать</button>`:''}</li>`).join('')}</ul>
   </div>
-  <form class="ct-form rv" id="cForm" novalidate style="--d:.12s"><i class="orn-wm o1 fr" aria-hidden="true"></i><i class="orn-band" aria-hidden="true"></i><h3>Заявка на поездку</h3>
+  <form class="ct-form rv" id="cForm" novalidate style="--d:.12s"><i class="orn-band" aria-hidden="true"></i><h3>Заявка на поездку</h3>
    <div class="row2"><div class="inp"><label for="cName">Имя</label><input id="cName" required autocomplete="name"></div><div class="inp"><label for="cMail">Почта</label><input id="cMail" type="email" required autocomplete="email"></div></div>
    <div class="inp"><label for="cTour">Выберите тур</label><select id="cTour"><option value="">Выберите</option>${TOURS.map(x=>`<option>${x.t}</option>`).join('')}<option>Свой маршрут</option></select></div>
    <div class="row2"><div class="inp"><label for="cDate">Дата</label><input id="cDate" type="date"></div><div class="inp"><label for="cN">Сколько вас</label><div class="ct-step"><button type="button" data-n="-1" aria-label="Меньше">−</button><output id="cN">2</output><button type="button" data-n="1" aria-label="Больше">+</button></div></div></div>
