@@ -2106,7 +2106,7 @@ s.was{color:var(--muted);font-weight:500;text-decoration-thickness:1.5px;margin-
 .itin h3,.ih{overflow-wrap:anywhere}
 
 .hsd-cta .btn{max-width:100%;white-space:normal;text-align:center}
-@media(max-width:480px){.ct-t b{font-size:14px;letter-spacing:-.01em}}
+@media(max-width:480px){.ct-t b{font-size:13px;letter-spacing:-.02em}.ct-list li{gap:10px}.ct-copy{padding:7px 9px!important;font-size:11.5px!important}}
 input[type=date]{min-width:0;max-width:100%;-webkit-appearance:none;appearance:none;min-height:48px}
 input[type=date]::-webkit-date-and-time-value{text-align:left}
 [hidden]{display:none!important}
@@ -2231,7 +2231,7 @@ input[type=date]::-webkit-date-and-time-value{text-align:left}
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
 /* Контакты заказчика. WhatsApp — номер 996XXXXXXXXX без «+»; Instagram и TikTok — ник без @.
    Пустой контакт нигде не показывается. Пока wa пустой, заказ услуги открывает WhatsApp с готовым текстом, но без получателя. */
-const SOC=window.IRBIS_SOC={wa:'',mail:'irbis.expeditions@gmail.com',ig:'irbis.expeditions',tt:''};
+const SOC=window.IRBIS_SOC={wa:'996706017903',mail:'irbis.expeditions@gmail.com',ig:'irbis.expeditions',tt:''};
 const SOC_URL={wa:SOC.wa&&'https://wa.me/'+SOC.wa,mail:SOC.mail&&'mailto:'+SOC.mail,ig:SOC.ig&&'https://instagram.com/'+SOC.ig,tt:SOC.tt&&'https://www.tiktok.com/@'+SOC.tt};
 const socLinks=(r=document)=>$$('[data-c]',r).forEach(a=>{const u=SOC_URL[a.dataset.c];if(!u){(a.closest('li')||a).hidden=true;return}a.href=u;if(/^https/.test(u)){a.target='_blank';a.rel='noopener'}});
 /* ---------- ЯЗЫКИ ---------- */
@@ -3269,7 +3269,7 @@ V.contact=()=>`<section class="ct-hero">${ph('Озеро Кель-Суу','ct-bg
   <div class="ct-l">${crumbs(['Контакты'])}<span class="eyebrow ct-eb">Контакты</span>
    <h1>Напишите нам — и поедем в горы</h1>
    <p>Расскажите, что хочется увидеть, — ответим в течение дня и соберём поездку под вас.</p>
-   <ul class="ct-list">${[['wa','WhatsApp',SOC.wa&&'+'+SOC.wa],['mail','Почта',SOC.mail],['ig','Instagram',SOC.ig&&'@'+SOC.ig],['pin','Офис','Бишкек']].filter(c=>c[2]).map(([k,l,v],i)=>`<li class="rv" style="--d:${.05+i*.06}s"><span class="ct-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${CTI[k]}</svg></span><span class="ct-t"><small>${l}</small>${SOC_URL[k]?`<a href="${SOC_URL[k]}"${k==='mail'?'':' target="_blank" rel="noopener"'}><b>${v}</b></a>`:`<b>${v}</b>`}</span>${k!=='pin'?`<button type="button" class="ct-copy" data-copy="${v}">Копировать</button>`:''}</li>`).join('')}</ul>
+   <ul class="ct-list">${[['wa','WhatsApp',SOC.wa&&'+'+SOC.wa.replace(/^(\d{3})(\d{3})/,'$1 $2 ')],['mail','Почта',SOC.mail],['ig','Instagram',SOC.ig&&'@'+SOC.ig],['pin','Офис','Бишкек']].filter(c=>c[2]).map(([k,l,v],i)=>`<li class="rv" style="--d:${.05+i*.06}s"><span class="ct-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${CTI[k]}</svg></span><span class="ct-t"><small>${l}</small>${SOC_URL[k]?`<a href="${SOC_URL[k]}"${k==='mail'?'':' target="_blank" rel="noopener"'}><b>${k==='mail'?v.replace('@','<wbr>@'):v}</b></a>`:`<b>${v}</b>`}</span>${k!=='pin'?`<button type="button" class="ct-copy" data-copy="${v}">Копировать</button>`:''}</li>`).join('')}</ul>
   </div>
   <form class="ct-form rv" id="cForm" novalidate style="--d:.12s"><h3>Заявка на поездку</h3>
    <div class="row2"><div class="inp"><label for="cName">Имя</label><input id="cName" required autocomplete="name"></div><div class="inp"><label for="cMail">Почта</label><input id="cMail" type="email" required autocomplete="email"></div></div>
