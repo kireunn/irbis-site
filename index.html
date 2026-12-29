@@ -1825,10 +1825,18 @@ h2.rv.in,.rv.in>h2,.sec-head .rv.in h2,.phead h1.rv.in,.thero-in h1{animation:he
 .cview{position:fixed;left:0;top:0;z-index:120;width:86px;height:86px;margin:-43px 0 0 -43px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-size:13.5px;font-weight:600;pointer-events:none;scale:0;transition:scale .35s cubic-bezier(.2,.9,.3,1.3);box-shadow:0 14px 30px -12px color-mix(in srgb,var(--blue) 70%,transparent)}
 .cview.on{scale:1}
 /* занавес между страницами */
-#curtain{position:fixed;left:0;right:0;top:-80px;height:calc(100vh + 160px);z-index:200;background:var(--navy,#0F2A4A);visibility:hidden;display:grid;place-items:center;pointer-events:none}
-#curtain .cu-top{position:absolute;left:0;top:-89px;width:100%;height:90px;fill:var(--navy,#0F2A4A)}
-#curtain .cu-logo{width:min(170px,40vw);opacity:.9}
-#curtain::after{content:"";position:absolute;left:0;right:0;bottom:-89px;height:90px;background:var(--navy,#0F2A4A);border-radius:0 0 50% 50% / 0 0 100% 100%}
+.pt{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.pt-wave{z-index:200}.pt-wave svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.pt-t{position:absolute;inset:0;display:flex;flex-wrap:wrap;align-content:center;justify-content:center;gap:0 .28em;padding:0 var(--gut,20px);color:#fff;font:700 clamp(46px,7.4vw,112px)/1.08 var(--display);letter-spacing:-.03em;text-align:center}
+.pt-t.long{font-size:clamp(28px,4.4vw,66px);padding:0 8vw}
+.pt-t span{display:block;overflow:hidden;padding:.06em .04em .14em}.pt-t b{display:block;font-weight:700}
+.pt-ghost{z-index:0;background:var(--bg)}.pt-ghost .pt-vp{position:absolute;inset:0;overflow:hidden;will-change:opacity;background:var(--bg)}.pt-ghost .pt-in{position:absolute;left:0;right:0}
+.pt-ghost .pt-in *{animation:none!important;transition:none!important}
+.pt-on #view{z-index:2;background:var(--bg)}
+.pt-zoom{z-index:40}.pt-box{position:absolute;inset:0;clip-path:inset(var(--t) var(--r) var(--b) var(--l) round var(--q))}
+.pt-box img{position:absolute;max-width:none;display:block}
+/* меню телефона во время перехода просто гаснет, без схлопывания в кружок */
+body.pt-menu:not(.menu-open) .mnav{clip-path:none!important;visibility:visible;opacity:0;transition:opacity .3s!important;pointer-events:none}
 /* честная срочность: ранняя цена */
 .early{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:600;color:var(--blue);background:color-mix(in srgb,var(--blue) 10%,transparent);padding:6px 11px;border-radius:99px;justify-self:start;width:max-content}
 .early i{width:7px;height:7px;border-radius:50%;background:var(--blue);animation:earlyp 1.6s ease-in-out infinite}
@@ -2010,7 +2018,9 @@ footer .foot-paws{opacity:.25}
 .soc-i.wa{background:#25d366;color:#fff}
 .soc-list a:hover .soc-i{background:var(--blue);color:#fff}
 body.menu-open .soc,.lb.open~.soc{display:none}
-@media(max-width:700px){.soc{right:12px;bottom:12px}.soc-btn{width:54px;height:54px}.soc-i{width:46px;height:46px}.soc-l{font-size:13.5px;padding:9px 14px}}
+/* пустое место вокруг кнопки не перехватывает нажатия */
+.soc{pointer-events:none}.soc-btn{pointer-events:auto}
+@media(max-width:700px){.soc{right:12px;bottom:12px;transition:bottom .4s var(--ease)}body:has(.mbook.show) .soc{bottom:calc(74px + env(safe-area-inset-bottom,0px))}.soc-btn{width:54px;height:54px}.soc-i{width:46px;height:46px}.soc-l{font-size:13.5px;padding:9px 14px}}
 @media(prefers-reduced-motion:reduce){.soc-btn::before{animation:none}.soc-list li{transition:none}}
 
 /* ===== Страница тура: шапка с фото и плитки ===== */
@@ -2144,7 +2154,6 @@ input[type=date]::-webkit-date-and-time-value{text-align:left}
 </style>
 
 <div id="sprog" aria-hidden="true"></div>
-<div id="curtain" aria-hidden="true"><svg viewBox="0 0 1440 90" preserveAspectRatio="none" class="cu-top"><path d="M0 90 C 360 0, 1080 0, 1440 90 Z"/></svg><img src="img/logo-irbis-white.webp" alt="" class="cu-logo"></div>
 <div id="loader" aria-hidden="true"><img class="ld-mark" src="img/logo-mark-black.webp" alt="" width="110" height="135"><div class="bar"></div></div>
 
 <header class="hdr" id="hdr">
@@ -3372,12 +3381,52 @@ function render(){
  $('#hdr').classList.toggle('solid',key!=='home'&&key!=='about'&&key!=='tours'&&key!=='tour'&&key!=='contact');$('#hdr').classList.toggle('over',key==='home'||key==='about'||key==='tours'||key==='tour'||key==='contact');$('#hdr').classList.toggle('scrolled',false);$('#hdr').classList.remove('hide');
  if(window.LENIS)LENIS.scrollTo(0,{immediate:true,force:true});window.scrollTo(0,0);if(!first)view.focus({preventScroll:true});
  requestAnimationFrame(()=>reveal(view));first=false}
-function go(){if(first||reduce){render();siteFx(view);routed=true;return}
- const c=$('#curtain');if(!window.gsap||!c){view.classList.add('leaving');setTimeout(()=>{render();siteFx(view);view.classList.remove('leaving')},200);return}
- let done=false;const swap=()=>{if(done)return;done=true;render();siteFx(view)};
- gsap.killTweensOf(c);gsap.timeline().set(c,{yPercent:100,visibility:'visible'}).to(c,{yPercent:0,duration:.42,ease:'power3.in'})
-  .add(swap).to(c,{yPercent:-100,duration:.6,ease:'power3.out',delay:.08}).set(c,{visibility:'hidden'});
- setTimeout(()=>{if(!done){swap();gsap.set(c,{visibility:'hidden'})}},1500)}
+// Переход между страницами: мягкая волна в три голубых слоя с названием страницы;
+// нажатие на карточку тура — её фото вырастает в шапку страницы тура (#tour-…)
+const PT=(()=>{
+ const mob=()=>innerWidth<700,H=()=>innerHeight,hdr=$('#hdr');
+ const name=()=>{const h=(location.hash||'#home').slice(1),m=h.match(/^tour-(.+)$/),x=m&&tourById(m[1]);return x?x.t:h==='home'||!TITLES[h]?'Irbis Expeditions':TITLES[h]};
+ let cur=null,hit=null,menuAt=-1e4;
+ addEventListener('click',e=>{hit=null;if(document.body.classList.contains('menu-open'))menuAt=performance.now();const a=e.target.closest&&e.target.closest('a[href^="#tour-"]');if(!a)return;
+  const im=(a.closest('.tc,.gf,.dl-item,.adv-card,article')||a).querySelector('img');if(!im||!im.naturalWidth)return;
+  const r=im.parentElement.getBoundingClientRect();if(r.width<120||r.bottom<0||r.top>H())return;
+  hit={src:im.currentSrc||im.src,nw:im.naturalWidth,nh:im.naturalHeight,op:getComputedStyle(im).objectPosition,r,rad:parseFloat(getComputedStyle(im.parentElement).borderRadius)||20,at:performance.now()}},true);
+ const layer=(cls,html='')=>{const d=document.createElement('div');d.className='pt '+cls;d.setAttribute('aria-hidden','true');d.dataset.noi18n='';d.innerHTML=html;document.body.appendChild(d);return d};
+ // название страницы: слова выезжают из-под линии
+ const title=t=>`<div class="pt-t${t.length>22?' long':''}">${trText(t).split(/\s+/).map(w=>`<span><b>${w}</b></span>`).join(' ')}</div>`;
+ // старая страница остаётся на экране, пока поверх приходит новая
+ const ghost=()=>{const y=view.getBoundingClientRect().top,g=layer('pt-ghost','<div class="pt-vp"><div class="pt-in"></div></div>'),i=g.firstChild.firstChild,f=document.querySelector('footer');
+  const el=document.elementFromPoint(innerWidth/2,H()/2),y0=el&&el.getBoundingClientRect().top;
+  i.style.top=y+'px';while(view.firstChild)i.appendChild(view.firstChild);if(f)i.appendChild(f.cloneNode(true));
+  g.fix=()=>{if(el&&i.contains(el)){const d=y0-el.getBoundingClientRect().top;if(Math.abs(d)>1)i.style.top=y+d+'px'}};
+  document.body.insertBefore(g,document.body.firstChild);g.trim=()=>[...i.children].forEach(c=>{const r=c.getBoundingClientRect();if(r.bottom<-80||r.top>H()+80)c.style.visibility='hidden'});return g};
+ // ждём (не дольше 0,14 с), пока первое фото новой страницы раскодируется, и только потом двигаем
+ const ready=tl=>{tl.pause();let on=false;const go=()=>{if(on)return;on=true;requestAnimationFrame(()=>requestAnimationFrame(()=>{if(cur===tl)tl.play()}))};
+  const im=[...view.querySelectorAll('img')].slice(0,2);Promise.all(im.map(i=>i.decode?i.decode().catch(()=>{}):0)).then(go);setTimeout(go,140)};
+ const run=(build,els,speed=1,wait)=>{const tl=gsap.timeline({onComplete:()=>{els.forEach(e=>e.remove());gsap.set(view,{clearProps:'transform,opacity,transition'});document.body.classList.remove('pt-on','pt-menu');gsap.set(hdr,{clearProps:'opacity'});cur=null}});
+  document.body.classList.add('pt-on');if(performance.now()-menuAt<900)document.body.classList.add('pt-menu');cur=tl;build(tl);tl.timeScale(speed);
+  if(wait)ready(tl);setTimeout(()=>{if(cur===tl)tl.progress(1)},3200)};
+ const wave=()=>{const o=layer('pt-wave',`<svg viewBox="0 0 100 100" preserveAspectRatio="none"><path fill="#CFE3FF"/><path fill="#7FB0FA"/><path fill="#2F6FE4"/></svg>${title(name())}`),ps=o.querySelectorAll('path'),w=o.querySelectorAll('.pt-t b');
+  const D=mob()?[0,.11,.17]:[.1,.01,.15,.05],n=D.length,ez=gsap.parseEase('power2.inOut'),S={i:0,o:0},mx=Math.max(...D);
+  const pts=(t,k)=>D.map(d=>{const l=.075*k,span=1-mx-.15;return 100-100*ez(gsap.utils.clamp(0,1,(t-d-l)/span))});
+  const edge=(p,rev)=>{const q=rev?p.slice().reverse():p,X=i=>rev?100-i*100/(n-1):i*100/(n-1);let s='';for(let i=1;i<n;i++){const c=(X(i-1)+X(i))/2;s+=` C ${c} ${q[i-1]} ${c} ${q[i]} ${X(i)} ${q[i]}`}return s};
+  const draw=()=>ps.forEach((p,k)=>{const top=pts(S.i,k),bot=pts(S.o,2-k);p.setAttribute('d',`M 0 ${top[0]}${edge(top)} L 100 ${bot[n-1]}${edge(bot,true)} Z`)});draw();
+  let d=false;const sw=()=>{if(d)return;d=true;render();siteFx(view)};
+  run(tl=>tl.to(S,{i:1,duration:.86,ease:'none',onUpdate:draw},0).fromTo(w,{yPercent:110},{yPercent:0,duration:.42,ease:'power4.out',stagger:.04},.48)
+   .add(sw,.88).to(w,{yPercent:-110,duration:.32,ease:'power3.in',stagger:.02},1.04).to(S,{o:1,duration:.86,ease:'none',onUpdate:draw},1.06),[o],1.5)};
+ const zoom=h=>{const g=ghost();render();siteFx(view);g.fix();g.trim();gsap.set(view,{transition:'none'});
+  const he=view.querySelector('.thero'),R=he.getBoundingClientRect(),big=he.querySelector('img');he.querySelector('.ph').style.animation='none';const cov=(b,op)=>{const s=Math.max(b.width/h.nw,b.height/h.nh),[x,y]=op.split(' ').map(v=>parseFloat(v)/100);return{s,x:b.left+(b.width-h.nw*s)*x,y:b.top+(b.height-h.nh*s)*(isNaN(y)?.5:y)}};
+  const A=cov(h.r,h.op),B=cov(R,big?getComputedStyle(big).objectPosition:'50% 50%'),o=layer('pt-zoom',`<div class="pt-box"><img src="${h.src}" alt=""><img src="${big?big.getAttribute('src'):h.src}" alt=""></div>`),box=o.firstChild,im=box.querySelectorAll('img'),inn=he.querySelector('.thero-in');
+  gsap.set(im,{left:B.x,top:B.y,width:h.nw*B.s,height:h.nh*B.s,transformOrigin:'0 0'});
+  gsap.set(box,{'--t':h.r.top+'px','--r':innerWidth-h.r.right+'px','--b':H()-h.r.bottom+'px','--l':h.r.left+'px','--q':h.rad+'px'});
+  gsap.set([view,hdr],{opacity:0});
+  run(tl=>tl.to(g.firstChild,{opacity:0,duration:.45,ease:'power2.out'},0)
+   .fromTo(im,{x:A.x-B.x,y:A.y-B.y,scale:A.s/B.s},{x:0,y:0,scale:1,duration:.9,ease:'expo.inOut'},0)
+   .to(box,{'--t':R.top+'px','--r':innerWidth-R.right+'px','--b':Math.max(0,H()-R.bottom)+'px','--l':R.left+'px','--q':'0px',duration:.9,ease:'expo.inOut'},0)
+   .to([view,hdr],{opacity:1,duration:.35,ease:'power1.out'},.62).to(box,{opacity:0,duration:.4,ease:'power1.inOut'},.9).fromTo(inn,{y:46},{y:0,duration:.8,ease:'expo.out',clearProps:'transform'},.88),[g,o],1,true)};
+ return()=>{if(cur)cur.progress(1);const h=hit&&performance.now()-hit.at<900&&/^#tour-/.test(location.hash)?hit:null;hit=null;h?zoom(h):wave()};
+})();
+function go(){if(first||reduce||!window.gsap){render();siteFx(view);routed=true;return}PT()}
 // Эффекты по всему сайту: фото «дышат» при прокрутке, кнопки тянутся к курсору, над фото — метка «Смотреть»
 let fxCtx=null;
 function siteFx(root){if(fxCtx){fxCtx.revert();fxCtx=null}if(!window.gsap||!window.ScrollTrigger||reduce)return;
